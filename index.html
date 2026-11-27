@@ -332,20 +332,27 @@
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
     }
 
-    function isSafeShopeeUrl(rawUrl) {
+    const AFFILIATE_LABELS = {
+      shopee: "Shopee",
+      tokopedia: "Tokopedia",
+      tiktok_shop: "TikTok Shop",
+      digital_product: "Produk Digital",
+      other_partner: "Mitra Afiliasi"
+    };
+
+    function isSafeAffiliateUrl(rawUrl) {
       try {
         const parsed = new URL(rawUrl);
-        return (
-          parsed.protocol === "https:" &&
-          (parsed.hostname === "shopee.co.id" ||
-            parsed.hostname.endsWith(".shopee.co.id") ||
-            parsed.hostname === "s.shopee.co.id" ||
-            parsed.hostname === "shp.ee")
-        );
+        return parsed.protocol === "https:" && Boolean(parsed.hostname);
       } catch {
         return false;
       }
     }
+
+    function formatAffiliateSource(sourceKey) {
+      return AFFILIATE_LABELS[sourceKey] || "Mitra Afiliasi";
+    }
+
 
     function escapeHtml(value) {
       return String(value || "")
