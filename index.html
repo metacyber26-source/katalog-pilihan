@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="id" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mesin Rekomendasi & Katalog Produk Pilihan</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      background-color: #070a10;
+      color: #f3f4f6;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+    .glass-card {
+      background: rgba(17, 24, 39, 0.78);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
+  </style>
+</head>
+<body class="min-h-screen px-4 py-6">
+  <div class="max-w-3xl mx-auto space-y-6">
+    <!-- Header -->
+    <header class="glass-card rounded-2xl p-5 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
+      <div>
+        <span class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/20">
+          Katalog Kurasi & Rekomendasi Cerdas
+        </span>
+        <h1 class="text-xl sm:text-2xl font-bold text-white mt-2">
+          Temukan Barang Tepat Sesuai Kebutuhan Anda
+        </h1>
+        <p class="text-xs sm:text-sm text-gray-400 mt-1">
+          Pilihan produk terkurasi dengan tautan langsung ke Shopee. Tanpa iklan mengganggu.
+        </p>
+      </div>
+      <div class="flex sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+        <div class="text-left sm:text-right">
+          <div class="text-[11px] text-gray-400">Total Klik Terpantau</div>
+          <div id="sessionClickCounter" class="text-lg font-bold text-emerald-400">0 klik</div>
+        </div>
+        <button
+          id="toggleAdminModalBtn"
+          type="button"
+          class="rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-200 border border-gray-700 text-xs font-semibold px-3 py-2 transition cursor-pointer"
+        >
+          Mode Admin
+        </button>
+      </div>
+    </header>
+
+    <!-- Admin PIN Gate & Quick Product Form -->
+    <section id="adminPanelSection" class="glass-card rounded-2xl p-5 space-y-4 hidden">
+      <div class="flex items-center justify-between border-b border-gray-800 pb-3">
+        <div>
+          <h2 class="text-sm font-bold text-amber-300">Panel Input Produk Cepat (Admin)</h2>
+          <p class="text-xs text-gray-400">Tambah item afiliasi Shopee baru secara cepat.</p>
+        </div>
+        <button
+          id="closeAdminPanelBtn"
+          type="button"
+          class="text-xs text-gray-400 hover:text-white px-2.5 py-1 rounded-lg bg-gray-800 cursor-pointer"
+        >
+          Tutup
+        </button>
+      </div>
+
+      <!-- PIN Unlock Box -->
+      <div id="adminPinBox" class="space-y-3">
+        <label for="adminPinInput" class="block text-xs font-medium text-gray-300">
+          Masukkan PIN / Password Admin
+        </label>
+        <div class="flex flex-col sm:flex-row gap-2.5">
+          <input
+            id="adminPinInput"
+            type="password"
+            autocomplete="current-password"
+            placeholder="Masukkan PIN admin..."
+            class="flex-1 rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400"
+          />
+          <button
+            id="unlockAdminBtn"
+            type="button"
+            class="rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-sm px-4 py-2.5 transition cursor-pointer"
+          >
+            Buka Form
+          </button>
+        </div>
+        <p id="adminPinFeedback" class="text-xs text-rose-400 hidden"></p>
+      </div>
+
+      <!-- Quick Add Product Form (Visible after PIN verified) -->
+      <form id="quickProductForm" class="space-y-3 hidden">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <div>
+            <label for="prodTitle" class="block text-xs text-gray-300 mb-1">Nama Produk</label>
+            <input
+              id="prodTitle"
+              type="text"
+              required
+              placeholder="Contoh: Stand Laptop Aluminium Lipat"
+              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+          <div>
+            <label for="prodPriceLabel" class="block text-xs text-gray-300 mb-1">Label Harga / Estimasi</label>
+            <input
+              id="prodPriceLabel"
+              type="text"
+              required
+              placeholder="Contoh: Estimasi Rp45.000 - Rp75.000"
+              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            />
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <div>
+            <label for="prodCategory" class="block text-xs text-gray-300 mb-1">Kategori</label>
+            <select
+              id="prodCategory"
+              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            >
+              <option value="mobile_setup">Aksesori HP & Produktivitas</option>
+              <option value="home_desk">Meja Kerja & Rumah</option>
+              <option value="daily_utility">Kebutuhan Harian Praktis</option>
+            </select>
+          </div>
+          <div>
+            <label for="prodIntent" class="block text-xs text-gray-300 mb-1">Tag Niat Belanja</label>
+            <select
+              id="prodIntent"
+              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            >
+              <option value="hemat_waktu">hemat_waktu (Cepat & Praktis)</option>
+              <option value="value_budget">value_budget (Ramah Kantong)</option>
+              <option value="tahan_lama">tahan_lama (Fokus Awet)</option>
+            </select>
+          </div>
+          <div>
+            <label for="prodTier" class="block text-xs text-gray-300 mb-1">Prioritas Komisi</label>
+            <select
+              id="prodTier"
+              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+            >
+              <option value="high">Prioritas Tinggi</option>
+              <option value="standard">Standar</option>
+            </select>
+          </div>
+        </div>
+
+        <div>
+          <label for="prodShopeeUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi Shopee (HTTPS)</label>
+          <input
+            id="prodShopeeUrl"
+            type="url"
+            required
+            placeholder="https://shopee.co.id/..."
+            class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div>
+          <label for="prodHighlights" class="block text-xs text-gray-300 mb-1">Keunggulan Singkat</label>
+          <input
+            id="prodHighlights"
+            type="text"
+            required
+            placeholder="Contoh: Kokoh, mudah dilipat, pas untuk kerja mobile."
+            class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+          />
+        </div>
+
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+          <span id="quickFormStatus" class="text-xs text-emerald-400"></span>
+          <div class="flex gap-2">
+            <button
+              id="lockAdminBtn"
+              type="button"
+              class="rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold px-3.5 py-2.5 cursor-pointer"
+            >
+              Kunci Panel
+            </button>
+            <button
+              type="submit"
+              class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs px-4 py-2.5 transition cursor-pointer"
+            >
+              Simpan Produk
+            </button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Smart Intent Filter & Search -->
+    <section class="glass-card rounded-2xl p-4 space-y-3">
+      <div class="flex flex-col sm:flex-row gap-2.5">
+        <input
+          id="searchInput"
+          type="text"
+          placeholder="Cari kebutuhan: kabel charger, stand hp, lampu meja, organizer..."
+          class="flex-1 rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400"
+        />
+        <select
+          id="categorySelect"
+          class="rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
+        >
+          <option value="all">Semua Kategori</option>
+          <option value="mobile_setup">Aksesori HP & Produktivitas</option>
+          <option value="home_desk">Meja Kerja & Rumah</option>
+          <option value="daily_utility">Kebutuhan Harian Praktis</option>
+        </select>
+      </div>
+
+      <!-- Quick Intent Chips -->
+      <div class="flex flex-wrap gap-2 pt-1" id="intentChips">
+        <button data-intent="" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-amber-500 text-gray-950">
+          Semua Rekomendasi
+        </button>
+        <button data-intent="hemat_waktu" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
+          Cepat & Praktis
+        </button>
+        <button data-intent="value_budget" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
+          Ramah Kantong
+        </button>
+        <button data-intent="tahan_lama" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
+          Fokus Awet
+        </button>
+      </div>
+    </section>
+
+    <!-- Product Grid -->
+    <section id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+      <div class="glass-card rounded-2xl p-5 text-sm text-gray-400">
+        Memuat daftar produk pilihan...
+      </div>
+    </section>
+
+    <!-- Transparent Disclosure Footer -->
+    <footer class="glass-card rounded-2xl p-4 text-xs text-gray-400 leading-relaxed space-y-1">
+      <p class="font-semibold text-gray-300">Informasi Tautan Afiliasi</p>
+      <p>
+        Sebagian tautan pada halaman ini merupakan tautan afiliasi Shopee. Jika Anda melakukan pembelian melalui tautan tersebut, pengelola dapat memperoleh komisi tanpa menambah harga bayar Anda.
+      </p>
+    </footer>
+  </div>
+
+  <script>
+    // 1. Ganti dengan Project URL & Anon Key Supabase baru Anda
+    const SUPABASE_URL = "https://YOUR_PROJECT_ID.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_KEY";
+
+    // 2. Ganti dengan PIN / password rahasia pilihan Anda
+    const ADMIN_PIN = "GANTI_PIN_ANDA";
+    const LOCAL_PRODUCTS_KEY = "shopee_catalog_local_products_v1";
+
+    const FALLBACK_PRODUCTS = [
+      {
+        id: "prod-01",
+        title: "Kabel USB-C Fast Charging Braided 1.5m",
+        category: "mobile_setup",
+        intent_tag: "tahan_lama",
+        price_label: "Estimasi Rp25.000 - Rp45.000",
+        commission_tier: "high",
+        shopee_url: "https://shopee.co.id/",
+        highlights: "Lapisan anyaman kuat, nyaman dipakai sambil mengisi daya di HP."
+      },
+      {
+        id: "prod-02",
+        title: "Holder HP Lipat Aluminium Anti Selip",
+        category: "mobile_setup",
+        intent_tag: "hemat_waktu",
+        price_label: "Estimasi Rp30.000 - Rp65.000",
+        commission_tier: "high",
+        shopee_url: "https://shopee.co.id/",
+        highlights: "Sudut pandang stabil untuk membaca, mengetik, atau video call."
+      },
+      {
+        id: "prod-03",
+        title: "Lampu Baca LED Clip-On Rechargeable",
+        category: "home_desk",
+        intent_tag: "value_budget",
+        price_label: "Estimasi Rp22.000 - Rp40.000",
+        commission_tier: "standard",
+        shopee_url: "https://shopee.co.id/",
+        highlights: "Pencahayaan terarah untuk kerja malam tanpa silau berlebih."
+      },
+      {
+        id: "prod-04",
+        title: "Kotak Organizer Kabel & Aksesoris Portable",
+        category: "daily_utility",
+        intent_tag: "hemat_waktu",
+        price_label: "Estimasi Rp18.000 - Rp35.000",
+        commission_tier: "standard",
+        shopee_url: "https://shopee.co.id/",
+        highlights: "Menjaga charger, adapter, dan kartu tetap rapi dalam satu tas."
+      }
+    ];
+
+    function loadLocalProducts() {
+      try {
+        const raw = localStorage.getItem(LOCAL_PRODUCTS_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        return Array.isArray(parsed) ? parsed : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function saveLocalProducts(list) {
+      try {
+        localStorage.setItem(LOCAL_PRODUCTS_KEY, JSON.stringify(list));
+      } catch {}
+    }
+
+    const state = {
+      products: [...loadLocalProducts(), ...FALLBACK_PRODUCTS],
+      searchQuery: "",
+      selectedCategory: "all",
+      selectedIntent: "",
+      sessionClicks: Number(localStorage.getItem("affiliate_session_clicks") || "0"),
+      isAdminUnlocked: false
+    };
+
+    let supabaseClient = null;
+    if (
+      SUPABASE_URL &&
+      SUPABASE_ANON_KEY &&
+      !SUPABASE_URL.includes("YOUR_PROJECT_ID") &&
+      window.supabase
+    ) {
+      supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    function isSafeShopeeUrl(rawUrl) {
+      try {
+        const parsed = new URL(rawUrl);
+        return (
+          parsed.protocol === "https:" &&
+          (parsed.hostname === "shopee.co.id" ||
+            parsed.hostname.endsWith(".shopee.co.id") ||
+            parsed.hostname === "s.shopee.co.id" ||
+            parsed.hostname === "shp.ee")
+        );
+      } catch {
+        return false;
+      }
+    }
+
+    function escapeHtml(value) {
+      return String(value || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    async function loadProducts() {
+      const localItems = loadLocalProducts();
+      if (!supabaseClient) {
+        state.products = [...localItems, ...FALLBACK_PRODUCTS];
+        renderProducts();
+        return;
+      }
+      try {
+        const { data, error } = await supabaseClient
+          .from("affiliate_products")
+          .select("id, title, category, intent_tag, price_label, commission_tier, shopee_url, highlights")
+          .eq("is_active", true)
+          .order("created_at", { ascending: false });
+
+        if (!error && Array.isArray(data) && data.length > 0) {
+          state.products = [...data, ...localItems];
+        } else {
+          state.products = [...localItems, ...FALLBACK_PRODUCTS];
+        }
+      } catch (err) {
+        console.warn("Menggunakan data katalog cadangan:", err.message);
+        state.products = [...localItems, ...FALLBACK_PRODUCTS];
+      }
+      renderProducts();
+    }
+
+    function getFilteredProducts() {
+      const q = state.searchQuery.trim().toLowerCase();
+      return state.products
+        .filter((item) => {
+          const matchesCategory = state.selectedCategory === "all" || item.category === state.selectedCategory;
+          const matchesIntent = !state.selectedIntent || item.intent_tag === state.selectedIntent;
+          const matchesSearch =
+            !q ||
+            item.title.toLowerCase().includes(q) ||
+            item.highlights.toLowerCase().includes(q);
+          return matchesCategory && matchesIntent && matchesSearch;
+        })
+        .sort((a, b) => {
+          const rank = (tier) => (tier === "high" ? 1 : 2);
+          return rank(a.commission_tier) - rank(b.commission_tier);
+        });
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById("productGrid");
+      const items = getFilteredProducts();
+
+      if (items.length === 0) {
+        grid.innerHTML = `
+          <div class="glass-card rounded-2xl p-6 text-sm text-gray-400 sm:col-span-2">
+            Belum ada produk yang cocok dengan filter saat ini. Coba kata kunci lain atau pilih "Semua Rekomendasi".
+          </div>
+        `;
+        return;
+      }
+
+      grid.innerHTML = items
+        .map((item) => {
+          const safeUrl = isSafeShopeeUrl(item.shopee_url) ? item.shopee_url : "https://shopee.co.id/";
+          return `
+            <article class="glass-card rounded-2xl p-5 flex flex-col justify-between gap-4">
+              <div class="space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-400/20">
+                    ${escapeHtml(item.intent_tag)}
+                  </span>
+                  <span class="text-xs font-semibold text-amber-300">
+                    ${escapeHtml(item.price_label)}
+                  </span>
+                </div>
+                <h2 class="text-base font-bold text-white leading-snug">
+                  ${escapeHtml(item.title)}
+                </h2>
+                <p class="text-xs text-gray-300 leading-relaxed">
+                  ${escapeHtml(item.highlights)}
+                </p>
+              </div>
+              <button
+                type="button"
+                data-product-id="${escapeHtml(item.id)}"
+                data-target-url="${escapeHtml(safeUrl)}"
+                class="buy-now-btn w-full rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-sm py-2.5 px-4 transition cursor-pointer"
+              >
+                Lihat di Shopee
+              </button>
+            </article>
+          `;
+        })
+        .join("");
+
+      document.querySelectorAll(".buy-now-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const productId = btn.getAttribute("data-product-id");
+          const targetUrl = btn.getAttribute("data-target-url");
+          if (!isSafeShopeeUrl(targetUrl)) return;
+
+          state.sessionClicks += 1;
+          localStorage.setItem("affiliate_session_clicks", String(state.sessionClicks));
+          updateClickCounterUI();
+
+          if (supabaseClient) {
+            supabaseClient
+              .from("click_events")
+              .insert([
+                {
+                  product_id: productId.startsWith("prod-") || productId.startsWith("local-") ? null : productId,
+                  intent_query: state.searchQuery || state.selectedIntent || "browse",
+                  referrer_source: document.referrer || "direct",
+                  user_agent: navigator.userAgent.slice(0, 180)
+                }
+              ])
+              .then(() => {})
+              .catch(() => {});
+          }
+
+          window.open(targetUrl, "_blank", "noopener,noreferrer");
+        });
+      });
+    }
+
+    function updateClickCounterUI() {
+      const el = document.getElementById("sessionClickCounter");
+      if (el) el.textContent = `${state.sessionClicks} klik`;
+    }
+
+    function syncAdminFormVisibility() {
+      const pinBox = document.getElementById("adminPinBox");
+      const form = document.getElementById("quickProductForm");
+      if (state.isAdminUnlocked) {
+        pinBox.classList.add("hidden");
+        form.classList.remove("hidden");
+      } else {
+        form.classList.add("hidden");
+        pinBox.classList.remove("hidden");
+      }
+    }
+
+    function bindAdminEvents() {
+      const toggleBtn = document.getElementById("toggleAdminModalBtn");
+      const closeBtn = document.getElementById("closeAdminPanelBtn");
+      const adminSection = document.getElementById("adminPanelSection");
+      const unlockBtn = document.getElementById("unlockAdminBtn");
+      const lockBtn = document.getElementById("lockAdminBtn");
+      const pinInput = document.getElementById("adminPinInput");
+      const pinFeedback = document.getElementById("adminPinFeedback");
+      const quickForm = document.getElementById("quickProductForm");
+      const formStatus = document.getElementById("quickFormStatus");
+
+      toggleBtn.addEventListener("click", () => {
+        adminSection.classList.toggle("hidden");
+        syncAdminFormVisibility();
+      });
+
+      closeBtn.addEventListener("click", () => {
+        adminSection.classList.add("hidden");
+      });
+
+      unlockBtn.addEventListener("click", () => {
+        if (pinInput.value === ADMIN_PIN) {
+          state.isAdminUnlocked = true;
+          pinInput.value = "";
+          pinFeedback.classList.add("hidden");
+          syncAdminFormVisibility();
+        } else {
+          pinFeedback.textContent = "PIN / password tidak sesuai.";
+          pinFeedback.classList.remove("hidden");
+        }
+      });
+
+      lockBtn.addEventListener("click", () => {
+        state.isAdminUnlocked = false;
+        formStatus.textContent = "";
+        syncAdminFormVisibility();
+      });
+
+      quickForm.addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.isAdminUnlocked) return;
+
+        const title = document.getElementById("prodTitle").value.trim();
+        const priceLabel = document.getElementById("prodPriceLabel").value.trim();
+        const category = document.getElementById("prodCategory").value;
+        const intentTag = document.getElementById("prodIntent").value;
+        const commissionTier = document.getElementById("prodTier").value;
+        const shopeeUrl = document.getElementById("prodShopeeUrl").value.trim();
+        const highlights = document.getElementById("prodHighlights").value.trim();
+
+        if (!isSafeShopeeUrl(shopeeUrl)) {
+          formStatus.textContent = "Link harus domain resmi Shopee (https://shopee.co.id/... atau s.shopee.co.id/...)";
+          formStatus.className = "text-xs text-rose-400";
+          return;
+        }
+
+        const newItem = {
+          id: `local-${Date.now()}`,
+          title,
+          category,
+          intent_tag: intentTag,
+          price_label: priceLabel,
+          commission_tier: commissionTier,
+          shopee_url: shopeeUrl,
+          highlights
+        };
+
+        let savedToCloud = false;
+        if (supabaseClient) {
+          try {
+            const { data, error } = await supabaseClient
+              .from("affiliate_products")
+              .insert([
+                {
+                  title,
+                  category,
+                  intent_tag: intentTag,
+                  price_label: priceLabel,
+                  commission_tier: commissionTier,
+                  shopee_url: shopeeUrl,
+                  highlights,
+                  is_active: true
+                }
+              ])
+              .select("id, title, category, intent_tag, price_label, commission_tier, shopee_url, highlights")
+              .single();
+
+            if (!error && data) {
+              state.products = [data, ...state.products];
+              savedToCloud = true;
+            }
+          } catch {}
+        }
+
+        if (!savedToCloud) {
+          const updatedLocal = [newItem, ...loadLocalProducts()];
+          saveLocalProducts(updatedLocal);
+          state.products = [newItem, ...state.products];
+        }
+
+        quickForm.reset();
+        renderProducts();
+        formStatus.textContent = savedToCloud
+          ? "Produk tersimpan ke katalog & Supabase."
+          : "Produk tersimpan di katalog lokal perangkat ini.";
+        formStatus.className = "text-xs text-emerald-400";
+      });
+    }
+
+    function bindEvents() {
+      const searchInput = document.getElementById("searchInput");
+      const categorySelect = document.getElementById("categorySelect");
+
+      searchInput.addEventListener("input", (e) => {
+        state.searchQuery = e.target.value;
+        renderProducts();
+      });
+
+      categorySelect.addEventListener("change", (e) => {
+        state.selectedCategory = e.target.value;
+        renderProducts();
+      });
+
+      document.querySelectorAll(".intent-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          state.selectedIntent = chip.getAttribute("data-intent") || "";
+          document.querySelectorAll(".intent-chip").forEach((c) => {
+            c.className = "intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700";
+          });
+          chip.className = "intent-chip px-3 py-1 rounded-full text-xs font-medium bg-amber-500 text-gray-950";
+          renderProducts();
+        });
+      });
+
+      bindAdminEvents();
+    }
+
+    updateClickCounterUI();
+    bindEvents();
+    loadProducts();
+  </script>
+</body>
+</html>
