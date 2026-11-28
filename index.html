@@ -1553,6 +1553,76 @@
       });
     }
 
+        function triggerFileDownload(filename, content, mimeType) {
+      const blob = new Blob([content], { type: mimeType });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(() => URL.revokeObjectURL(url), 1000);
+    }
+
+    function csvEscape(val) {
+      const str = String(val ?? "");
+      return `"${str.replace(/"/g, '""')}"`;
+    }
+
+    function exportCatalogAsJson() {
+      const payload = {
+        exported_at: new Date().toISOString(),
+        partner_slug: activePartnerSlug,
+        total_items: state.products.length,
+        items: state.products
+      };
+      triggerFileDownload(
+        `katalog-${activePartnerSlug}-${new Date().toISOString().slice(0, 10)}.json`,
+        JSON.stringify(payload, null, 2),
+        "application/json;charset=utf-8"
+      );
+    }
+
+    function exportCatalogAsCsv() {
+      const headers = [
+        "id",
+        "partner_slug",
+        "title",
+        "affiliate_source",
+        "category",
+        "intent_tag",
+        "price_label",
+        "commission_tier",
+        "affiliate_url",
+        "image_url",
+        "highlights"
+      ];
+      const rows = state.products.map((item) =>
+        [
+          item.id,
+          item.partner_slug || activePartnerSlug,
+          item.title,
+          item.affiliate_source || "shopee",
+          item.category || "",
+          item.intent_tag || "",
+          item.price_label || "",
+          item.commission_tier || "standard",
+          item.shopee_url || item.affiliate_url || "",
+          item.image_url || "",
+          item.highlights || ""
+        ]
+          .map(csvEscape)
+          .join(",")
+      );
+      const csvContent = "\uFEFF" + [headers.join(","), ...rows].join("\n");
+      triggerFileDownload(
+        `katalog-${activePartnerSlug}-${new Date().toISOString().slice(0, 10)}.csv`,
+        csvContent,
+        "text/csv;charset=utf-8"
+      );
+    }
+
     function bindGeneralEvents() {
       document.getElementById("searchInput").addEventListener("input", (e) => {
         state.searchQuery = e.target.value;
