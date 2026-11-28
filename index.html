@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#070a10" />
   <title>Mesin Rekomendasi & Katalog Multi-Afiliasi</title>
+  <meta id="meta-description" name="description" content="Katalog rekomendasi produk terkurasi dari berbagai mitra afiliasi dengan pratinjau foto, filter kebutuhan, dan panduan pilihan praktis." />
+  <meta name="robots" content="index, follow" />
+  <link id="canonical-link" rel="canonical" href="" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Mesin Rekomendasi & Katalog Multi-Afiliasi" />
+  <meta property="og:description" content="Temukan produk pilihan terkurasi dari berbagai afiliasi secara cepat dan praktis." />
+  <script id="seo-jsonld" type="application/ld+json">{}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <style>
@@ -13,7 +21,7 @@
       font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
     .glass-card {
-      background: rgba(17, 24, 39, 0.82);
+      background: rgba(17, 24, 39, 0.84);
       backdrop-filter: blur(12px);
       border: 1px solid rgba(255, 255, 255, 0.08);
     }
@@ -75,12 +83,12 @@
       </div>
     </header>
 
-    <!-- Admin PIN Gate & Quick Product Form -->
-    <section id="adminPanelSection" class="glass-card rounded-2xl p-5 space-y-4 hidden">
+    <!-- Admin PIN Gate, Quick Product Form & Product Management -->
+    <section id="adminPanelSection" class="glass-card rounded-2xl p-5 space-y-5 hidden">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
-          <h2 id="adminPanelTitle" class="text-sm font-bold text-amber-300">Panel Input Produk Cepat (Admin Utama)</h2>
-          <p id="adminPanelDesc" class="text-xs text-gray-400">Kelola produk, foto pratinjau, dan kontrol pendaftaran mitra.</p>
+          <h2 id="adminPanelTitle" class="text-sm font-bold text-amber-300">Panel Input & Kelola Produk (Admin Utama)</h2>
+          <p id="adminPanelDesc" class="text-xs text-gray-400">Upload foto galeri (auto perkecil piksel), rapikan teks AI, dan kelola daftar produk.</p>
         </div>
         <button
           id="closeAdminPanelBtn"
@@ -115,7 +123,7 @@
         <p id="adminPinFeedback" class="text-xs text-rose-400 hidden"></p>
       </div>
 
-      <!-- Platform Master Control (Only visible for Super Admin on main catalog) -->
+      <!-- Platform Master Control -->
       <div id="superAdminControls" class="hidden rounded-xl bg-gray-950/80 border border-gray-800 p-3.5 space-y-2.5">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
           <div>
@@ -132,81 +140,81 @@
         </div>
       </div>
 
-      <!-- Quick Add Product Form (Visible after PIN verified) -->
-      <form id="quickProductForm" class="space-y-3 hidden">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <div>
-            <label for="prodTitle" class="block text-xs text-gray-300 mb-1">Nama Produk / Penawaran</label>
-            <input
-              id="prodTitle"
-              type="text"
-              required
-              placeholder="Contoh: Jas Hujan Setelan PVC Tebal"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            />
+      <!-- Quick Add Product Form -->
+      <div id="adminUnlockedContent" class="space-y-5 hidden">
+        <form id="quickProductForm" class="space-y-3">
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="prodTitle" class="block text-xs text-gray-300 mb-1">Nama Produk / Penawaran</label>
+              <input
+                id="prodTitle"
+                type="text"
+                required
+                placeholder="Contoh: Jas Hujan Setelan PVC Tebal"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              />
+            </div>
+            <div>
+              <label for="prodPriceLabel" class="block text-xs text-gray-300 mb-1">Label Harga / Estimasi</label>
+              <input
+                id="prodPriceLabel"
+                type="text"
+                required
+                placeholder="Contoh: Rp63.000"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              />
+            </div>
           </div>
-          <div>
-            <label for="prodPriceLabel" class="block text-xs text-gray-300 mb-1">Label Harga / Estimasi</label>
-            <input
-              id="prodPriceLabel"
-              type="text"
-              required
-              placeholder="Contoh: Rp63.000"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            />
-          </div>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-          <div>
-            <label for="prodSource" class="block text-xs text-gray-300 mb-1">Sumber Afiliasi</label>
-            <select
-              id="prodSource"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            >
-              <option value="shopee">Shopee</option>
-              <option value="tokopedia">Tokopedia</option>
-              <option value="tiktok_shop">TikTok Shop</option>
-              <option value="digital_product">Produk Digital</option>
-              <option value="other_partner">Mitra Lainnya</option>
-            </select>
+          <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+            <div>
+              <label for="prodSource" class="block text-xs text-gray-300 mb-1">Sumber Afiliasi</label>
+              <select
+                id="prodSource"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="shopee">Shopee</option>
+                <option value="tokopedia">Tokopedia</option>
+                <option value="tiktok_shop">TikTok Shop</option>
+                <option value="digital_product">Produk Digital</option>
+                <option value="other_partner">Mitra Lainnya</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodCategory" class="block text-xs text-gray-300 mb-1">Kategori</label>
+              <select
+                id="prodCategory"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="mobile_setup">Aksesori HP & Kerja</option>
+                <option value="home_desk">Meja Kerja & Rumah</option>
+                <option value="digital_tools">Tools & Produk Digital</option>
+                <option value="daily_utility">Kebutuhan Harian</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodIntent" class="block text-xs text-gray-300 mb-1">Tag Niat Belanja</label>
+              <select
+                id="prodIntent"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="hemat_waktu">hemat_waktu (Cepat & Praktis)</option>
+                <option value="value_budget">value_budget (Ramah Kantong)</option>
+                <option value="tahan_lama">tahan_lama (Fokus Awet)</option>
+              </select>
+            </div>
+            <div>
+              <label for="prodTier" class="block text-xs text-gray-300 mb-1">Prioritas</label>
+              <select
+                id="prodTier"
+                class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
+              >
+                <option value="high">Prioritas Tinggi</option>
+                <option value="standard">Standar</option>
+              </select>
+            </div>
           </div>
-          <div>
-            <label for="prodCategory" class="block text-xs text-gray-300 mb-1">Kategori</label>
-            <select
-              id="prodCategory"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            >
-              <option value="mobile_setup">Aksesori HP & Kerja</option>
-              <option value="home_desk">Meja Kerja & Rumah</option>
-              <option value="digital_tools">Tools & Produk Digital</option>
-              <option value="daily_utility">Kebutuhan Harian</option>
-            </select>
-          </div>
-          <div>
-            <label for="prodIntent" class="block text-xs text-gray-300 mb-1">Tag Niat Belanja</label>
-            <select
-              id="prodIntent"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            >
-              <option value="hemat_waktu">hemat_waktu (Cepat & Praktis)</option>
-              <option value="value_budget">value_budget (Ramah Kantong)</option>
-              <option value="tahan_lama">tahan_lama (Fokus Awet)</option>
-            </select>
-          </div>
-          <div>
-            <label for="prodTier" class="block text-xs text-gray-300 mb-1">Prioritas</label>
-            <select
-              id="prodTier"
-              class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-            >
-              <option value="high">Prioritas Tinggi</option>
-              <option value="standard">Standar</option>
-            </select>
-          </div>
-        </div>
 
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label for="prodAffiliateUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi Resmi (HTTPS)</label>
             <input
@@ -217,47 +225,96 @@
               class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
             />
           </div>
-          <div>
-            <label for="prodImageUrl" class="block text-xs text-gray-300 mb-1">URL Foto Produk (Opsional, HTTPS)</label>
+
+          <!-- Gallery Upload with Auto Pixel Resize + Optional URL -->
+          <div class="rounded-xl bg-gray-950/80 border border-gray-800 p-3.5 space-y-2.5">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <label for="prodGalleryFile" class="text-xs font-semibold text-amber-300">
+                Foto Produk dari Galeri HP (Otomatis Perkecil Piksel)
+              </label>
+              <span id="imageResizeInfo" class="text-[11px] text-gray-400">Maks lebar/tinggi 800px</span>
+            </div>
             <input
-              id="prodImageUrl"
-              type="url"
-              placeholder="https://down-id.img.susercontent.com/..."
+              id="prodGalleryFile"
+              type="file"
+              accept="image/*"
+              class="block w-full text-xs text-gray-300 file:mr-3 file:rounded-lg file:border-0 file:bg-amber-500 file:px-3 file:py-1.5 file:text-xs file:font-bold file:text-gray-950 hover:file:bg-amber-400 cursor-pointer"
+            />
+            <div id="galleryPreviewBox" class="hidden flex items-center gap-3 pt-1">
+              <img id="galleryPreviewThumb" src="" alt="Preview Kompresi" class="w-16 h-16 rounded-lg object-cover border border-gray-700" />
+              <div class="flex-1 text-[11px] text-gray-300">
+                <div id="galleryPreviewMeta" class="font-medium text-emerald-400"></div>
+                <button
+                  id="clearGalleryPhotoBtn"
+                  type="button"
+                  class="mt-1 text-rose-400 hover:underline cursor-pointer"
+                >
+                  Hapus foto terpilih
+                </button>
+              </div>
+            </div>
+            <div>
+              <label for="prodImageUrl" class="block text-[11px] text-gray-400 mb-1">Atau Tempel URL Foto Eksternal (Opsional)</label>
+              <input
+                id="prodImageUrl"
+                type="url"
+                placeholder="https://..."
+                class="w-full rounded-xl bg-gray-950 border border-gray-800 px-3 py-2 text-xs text-white focus:outline-none focus:border-amber-400"
+              />
+            </div>
+          </div>
+
+          <!-- Highlights + AI Assistant Button -->
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-1">
+              <label for="prodHighlights" class="block text-xs text-gray-300">Keunggulan Singkat & Deskripsi SEO</label>
+              <button
+                id="aiEnhanceDescBtn"
+                type="button"
+                class="rounded-lg bg-indigo-500/20 hover:bg-indigo-500/30 border border-indigo-400/30 text-indigo-300 text-[11px] font-semibold px-2.5 py-1 cursor-pointer"
+              >
+                ✨ Rapikan Teks (AI)
+              </button>
+            </div>
+            <input
+              id="prodHighlights"
+              type="text"
+              required
+              placeholder="Contoh: Bahan PVC 0.25 anti rembes, celana full sealer."
               class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
             />
           </div>
-        </div>
 
-        <div>
-          <label for="prodHighlights" class="block text-xs text-gray-300 mb-1">Keunggulan Singkat</label>
-          <input
-            id="prodHighlights"
-            type="text"
-            required
-            placeholder="Contoh: Bahan PVC 0.25 anti rembes, celana full sealer."
-            class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
-          />
-        </div>
-
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <span id="quickFormStatus" class="text-xs text-emerald-400"></span>
-          <div class="flex gap-2">
-            <button
-              id="lockAdminBtn"
-              type="button"
-              class="rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold px-3.5 py-2.5 cursor-pointer"
-            >
-              Kunci Panel
-            </button>
-            <button
-              type="submit"
-              class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs px-4 py-2.5 transition cursor-pointer"
-            >
-              Simpan Produk
-            </button>
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span id="quickFormStatus" class="text-xs text-emerald-400"></span>
+            <div class="flex gap-2">
+              <button
+                id="lockAdminBtn"
+                type="button"
+                class="rounded-xl bg-gray-800 hover:bg-gray-700 text-gray-300 text-xs font-semibold px-3.5 py-2.5 cursor-pointer"
+              >
+                Kunci Panel
+              </button>
+              <button
+                id="submitProductBtn"
+                type="submit"
+                class="rounded-xl bg-emerald-500 hover:bg-emerald-400 text-gray-950 font-bold text-xs px-4 py-2.5 transition cursor-pointer"
+              >
+                Simpan Produk
+              </button>
+            </div>
           </div>
+        </form>
+
+        <!-- Manage Existing Products in Current Catalog -->
+        <div class="border-t border-gray-800 pt-4 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <h3 class="text-xs font-bold text-gray-200 uppercase tracking-wider">Kelola Item Katalog Ini</h3>
+            <span id="adminProductCount" class="text-[11px] text-gray-400">0 item</span>
+          </div>
+          <div id="adminProductList" class="space-y-2 max-h-60 overflow-y-auto pr-1"></div>
         </div>
-      </form>
+      </div>
     </section>
 
     <!-- Smart Intent Filter, Source Filter & Search -->
@@ -356,7 +413,7 @@
     </div>
   </div>
 
-  <!-- Partner Registration Modal (Daftar Sub-Katalog) -->
+  <!-- Partner Registration Modal -->
   <div id="registerPartnerModal" class="fixed inset-0 z-50 hidden bg-black/85 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
     <div class="glass-card rounded-2xl max-w-lg w-full p-5 space-y-4 my-auto">
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
@@ -373,16 +430,14 @@
         </button>
       </div>
 
-      <!-- Section for Users Who Don't Have Affiliate Accounts Yet -->
       <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3.5 space-y-2.5">
         <div class="text-xs font-bold text-amber-300">Belum Terdaftar sebagai Afiliator?</div>
         <p class="text-[11px] text-gray-300 leading-relaxed">
-          Daftar dulu ke program afiliasi resmi agar Anda mendapatkan link produk atas nama akun Anda sendiri, lalu tempelkan ke katalog ini:
+          Daftar dulu ke program afiliasi resmi agar Anda mendapatkan link produk atas nama akun Anda sendiri:
         </p>
         <div id="affiliateSignupLinksBox" class="flex flex-wrap gap-2"></div>
       </div>
 
-      <!-- Registration Form -->
       <form id="partnerRegisterForm" class="space-y-3">
         <div>
           <label for="regDisplayName" class="block text-xs text-gray-300 mb-1">Nama Katalog / Nama Anda</label>
@@ -421,7 +476,7 @@
         </div>
 
         <div>
-          <label for="regPinCode" class="block text-xs text-gray-300 mb-1">Buat PIN Admin Katalog Anda (4–8 digit)</label>
+          <label for="regPinCode" class="block text-xs text-gray-300 mb-1">Buat PIN Admin Katalog Anda (4–12 karakter)</label>
           <input
             id="regPinCode"
             type="password"
@@ -447,41 +502,30 @@
 
   <script>
     // =========================================================
-    // 1. KONFIGURASI UTAMA PLATFORM
+    // 1. KONFIGURASI UTAMA PLATFORM & AI
     // =========================================================
-    const SUPABASE_URL = "https://nvjimdkswoxvlnlapibw.supabase.co";
-    const SUPABASE_ANON_KEY = "sb_publishable__vaGe8raiv10gzz-rjPAag_LOXx7WK4";
+    const SUPABASE_URL = "";
+    const SUPABASE_ANON_KEY = "";
+    const SUPER_ADMIN_PIN = "2026";
 
-    // PIN Pemilik Platform Utama (Super Admin)
-    const SUPER_ADMIN_PIN = "I$kanB15";
+    // Opsional: isi Gemini API Key jika ingin perapihan deskripsi otomatis via AI
+    const GEMINI_API_KEY = "";
+    const GEMINI_MODEL = "gemini-2.5-flash";
 
-    // Tautan Pendaftaran Afiliasi Resmi untuk Calon Mitra (isi URL lain jika sudah ada)
+    // Batas ukuran piksel foto otomatis saat ambil dari galeri HP
+    const MAX_IMAGE_DIMENSION = 800;
+    const IMAGE_JPEG_QUALITY = 0.72;
+
     const AFFILIATE_SIGNUP_LINKS = [
-      {
-        label: "Daftar Shopee Affiliate",
-        url: "https://s.shopee.co.id/30puFebh5p",
-        active: true
-      },
-      {
-        label: "Daftar Tokopedia Affiliate",
-        url: "", // Isi link referral/pendaftaran Tokopedia Anda di sini nanti
-        active: false
-      },
-      {
-        label: "Daftar TikTok Shop Affiliate",
-        url: "", // Isi link pendaftaran TikTok Shop Affiliate di sini nanti
-        active: false
-      },
-      {
-        label: "Daftar Mitra Produk Digital",
-        url: "", // Isi link pendaftaran afiliasi digital di sini nanti
-        active: false
-      }
+      { label: "Daftar Shopee Affiliate", url: "https://s.shopee.co.id/30puFebh5p", active: true },
+      { label: "Daftar Tokopedia Affiliate", url: "", active: false },
+      { label: "Daftar TikTok Shop Affiliate", url: "", active: false },
+      { label: "Daftar Mitra Produk Digital", url: "", active: false }
     ];
 
-    const LOCAL_PRODUCTS_KEY = "multi_affiliate_products_v2";
-    const LOCAL_PARTNERS_KEY = "multi_affiliate_partners_v2";
-    const LOCAL_SETTINGS_KEY = "multi_affiliate_settings_v2";
+    const LOCAL_PRODUCTS_KEY = "multi_affiliate_products_v4";
+    const LOCAL_PARTNERS_KEY = "multi_affiliate_partners_v4";
+    const LOCAL_SETTINGS_KEY = "multi_affiliate_settings_v4";
 
     const AFFILIATE_LABELS = {
       shopee: "Shopee",
@@ -521,12 +565,14 @@
     ];
 
     // =========================================================
-    // 2. DETEKSI SUB-KATALOG MITRA (?mitra=nama)
+    // 2. KONTEKS SUB-KATALOG, HASHING PIN, & STATE
     // =========================================================
     const urlParams = new URLSearchParams(window.location.search);
     const rawMitraParam = (urlParams.get("mitra") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
     const activePartnerSlug = rawMitraParam || "main";
     const isSubCatalog = activePartnerSlug !== "main";
+
+    let pendingCompressedImage = null;
 
     function loadJsonStorage(key, fallback) {
       try {
@@ -541,6 +587,34 @@
       try {
         localStorage.setItem(key, JSON.stringify(value));
       } catch {}
+    }
+
+    async function sha256Hex(text) {
+      if (!window.crypto || !window.crypto.subtle) return String(text || "");
+      const encoder = new TextEncoder();
+      const data = encoder.encode(String(text || ""));
+      const hashBuffer = await window.crypto.subtle.digest("SHA-256", data);
+      return Array.from(new Uint8Array(hashBuffer))
+        .map((b) => b.toString(16).padStart(2, "0"))
+        .join("");
+    }
+
+    async function verifyPinInput(enteredPin, storedValue) {
+      if (!enteredPin || !storedValue) return false;
+      if (enteredPin === storedValue) return true;
+      const hashed = await sha256Hex(enteredPin);
+      return hashed === storedValue;
+    }
+
+    function syncSeoMeta(titleText, descText) {
+      document.title = titleText;
+      const descEl = document.getElementById("meta-description");
+      if (descEl) descEl.setAttribute("content", descText);
+      const canonEl = document.getElementById("canonical-link");
+      if (canonEl) {
+        const baseClean = `${window.location.origin}${window.location.pathname}`;
+        canonEl.setAttribute("href", isSubCatalog ? `${baseClean}?mitra=${encodeURIComponent(activePartnerSlug)}` : baseClean);
+      }
     }
 
     const state = {
@@ -558,6 +632,17 @@
     let supabaseClient = null;
     if (SUPABASE_URL && SUPABASE_ANON_KEY && window.supabase) {
       supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+    }
+
+    function isSafeImageOrHttpUrl(rawUrl) {
+      if (!rawUrl) return false;
+      if (rawUrl.startsWith("data:image/")) return true;
+      try {
+        const parsed = new URL(rawUrl);
+        return parsed.protocol === "https:" && Boolean(parsed.hostname);
+      } catch {
+        return false;
+      }
     }
 
     function isSafeHttpUrl(rawUrl) {
@@ -582,8 +667,172 @@
         .replace(/'/g, "&#39;");
     }
 
+    function deduplicateProducts(list) {
+      const seen = new Set();
+      return list.filter((item) => {
+        const key = String(item.id || `${item.title}-${item.shopee_url}`);
+        if (seen.has(key)) return false;
+        seen.add(key);
+        return true;
+      });
+    }
+
     // =========================================================
-    // 3. MUAT PENGATURAN PLATFORM, MITRA, & PRODUK
+    // 3. AUTO-RESIZE PIKSEL FOTO DARI GALERI HP
+    // =========================================================
+    function compressGalleryImage(file) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            let targetW = img.width;
+            let targetH = img.height;
+
+            if (targetW > MAX_IMAGE_DIMENSION || targetH > MAX_IMAGE_DIMENSION) {
+              if (targetW >= targetH) {
+                targetH = Math.round((targetH * MAX_IMAGE_DIMENSION) / targetW);
+                targetW = MAX_IMAGE_DIMENSION;
+              } else {
+                targetW = Math.round((targetW * MAX_IMAGE_DIMENSION) / targetH);
+                targetH = MAX_IMAGE_DIMENSION;
+              }
+            }
+
+            const canvas = document.createElement("canvas");
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext("2d");
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+
+            const dataUrl = canvas.toDataURL("image/jpeg", IMAGE_JPEG_QUALITY);
+            canvas.toBlob(
+              (blob) => {
+                const sizeKb = blob ? Math.max(1, Math.round(blob.size / 1024)) : Math.round(dataUrl.length / 1370);
+                resolve({ dataUrl, blob, width: targetW, height: targetH, sizeKb });
+              },
+              "image/jpeg",
+              IMAGE_JPEG_QUALITY
+            );
+          };
+          img.onerror = () => reject(new Error("Gagal membaca gambar galeri."));
+          img.src = reader.result;
+        };
+        reader.onerror = () => reject(new Error("Gagal membuka berkas."));
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function uploadCompressedImageIfNeeded(compressed) {
+      if (!compressed) return { url: "", usedCloudStorage: false };
+      if (supabaseClient && compressed.blob) {
+        try {
+          const fileName = `${activePartnerSlug}/${Date.now()}-${Math.random().toString(36).slice(2, 7)}.jpg`;
+          const { error } = await supabaseClient.storage
+            .from("product-images")
+            .upload(fileName, compressed.blob, { contentType: "image/jpeg", upsert: false });
+
+          if (!error) {
+            const { data } = supabaseClient.storage.from("product-images").getPublicUrl(fileName);
+            if (data && data.publicUrl) {
+              return { url: data.publicUrl, usedCloudStorage: true };
+            }
+          }
+        } catch {}
+      }
+      return { url: compressed.dataUrl, usedCloudStorage: false };
+    }
+
+    // =========================================================
+    // 4. ASISTEN TEKS AI & SEO STRUCTURED DATA (JSON-LD)
+    // =========================================================
+    async function enhanceProductCopyWithAI() {
+      const title = document.getElementById("prodTitle").value.trim();
+      const sourceLabel = formatAffiliateSource(document.getElementById("prodSource").value);
+      const intentTag = document.getElementById("prodIntent").value;
+      const currentDesc = document.getElementById("prodHighlights").value.trim();
+      const statusEl = document.getElementById("quickFormStatus");
+
+      if (!title) {
+        statusEl.textContent = "Isi nama produk dulu sebelum merapikan deskripsi.";
+        statusEl.className = "text-xs text-rose-400";
+        return;
+      }
+
+      if (GEMINI_API_KEY) {
+        statusEl.textContent = "AI sedang merapikan keunggulan produk...";
+        statusEl.className = "text-xs text-indigo-300";
+        try {
+          const prompt = `Buat 1 kalimat singkat (maksimal 18 kata) dalam Bahasa Indonesia yang jelas, jujur, dan informatif untuk keunggulan produk "${title}" (${sourceLabel}, fokus ${intentTag}). Draft awal: "${currentDesc}". Tanpa tanda kutip atau emoji berlebih.`;
+          const res = await fetch(
+            `https://generativelanguage.googleapis.com/v1beta/models/${GEMINI_MODEL}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`,
+            {
+              method: "POST",
+              headers: { "Content-Type": "application/json" },
+              body: JSON.stringify({
+                contents: [{ parts: [{ text: prompt }] }]
+              })
+            }
+          );
+          const json = await res.json();
+          const aiText = json?.candidates?.[0]?.content?.parts?.[0]?.text?.trim();
+          if (aiText) {
+            document.getElementById("prodHighlights").value = aiText;
+            statusEl.textContent = "Deskripsi diperbarui dengan AI.";
+            statusEl.className = "text-xs text-emerald-400";
+            return;
+          }
+        } catch {}
+      }
+
+      const base = currentDesc || `${title} pilihan praktis untuk kebutuhan sehari-hari`;
+      const cleanBase = base.replace(/\s+/g, " ").replace(/[.!]+$/, "");
+      const intentNote =
+        intentTag === "hemat_waktu"
+          ? "mudah digunakan dan menghemat waktu."
+          : intentTag === "value_budget"
+          ? "tetap ramah di kantong."
+          : "dirancang agar awet dipakai.";
+      document.getElementById("prodHighlights").value = `${cleanBase}, ${intentNote}`;
+      statusEl.textContent = "Teks dirapikan otomatis.";
+      statusEl.className = "text-xs text-emerald-400";
+    }
+
+    function updateSeoStructuredData(items) {
+      const jsonLdEl = document.getElementById("seo-jsonld");
+      if (!jsonLdEl) return;
+
+      const schemaData = {
+        "@context": "https://schema.org",
+        "@type": "ItemList",
+        name: document.getElementById("catalogTitle")?.textContent || "Katalog Produk Pilihan",
+        numberOfItems: items.length,
+        itemListElement: items.slice(0, 20).map((item, idx) => {
+          const rawLink = item.shopee_url || item.affiliate_url || window.location.href;
+          return {
+            "@type": "ListItem",
+            position: idx + 1,
+            item: {
+              "@type": "Product",
+              name: item.title,
+              description: item.highlights,
+              ...(isSafeHttpUrl(item.image_url) ? { image: item.image_url } : {}),
+              offers: {
+                "@type": "Offer",
+                url: isSafeHttpUrl(rawLink) ? rawLink : window.location.href,
+                availability: "https://schema.org/InStock",
+                priceCurrency: "IDR"
+              }
+            }
+          };
+        })
+      };
+
+      jsonLdEl.textContent = JSON.stringify(schemaData);
+    }
+
+    // =========================================================
+    // 5. MUAT PENGATURAN, MITRA, & PRODUK
     // =========================================================
     async function loadPlatformSettings() {
       if (supabaseClient) {
@@ -628,11 +877,11 @@
 
     async function loadPartnerContext() {
       if (!isSubCatalog) {
-        state.partnerInfo = {
-          slug: "main",
-          display_name: "Katalog Utama",
-          pin_code: SUPER_ADMIN_PIN
-        };
+        state.partnerInfo = { slug: "main", display_name: "Katalog Utama", pin_code: SUPER_ADMIN_PIN };
+        syncSeoMeta(
+          "Mesin Rekomendasi & Katalog Multi-Afiliasi",
+          "Katalog rekomendasi produk terkurasi dari berbagai mitra afiliasi dengan pratinjau foto, filter kebutuhan, dan panduan pilihan praktis."
+        );
         return;
       }
 
@@ -650,26 +899,22 @@
             .eq("slug", activePartnerSlug)
             .eq("status", "active")
             .single();
-          if (!error && data) {
-            found = data;
-          }
+          if (!error && data) found = data;
         } catch {}
       }
 
       state.partnerInfo = found;
-
       if (found) {
+        const pageTitle = `${found.display_name} — Katalog Pilihan`;
+        const pageDesc = `Koleksi rekomendasi produk afiliasi terkurasi oleh ${found.display_name} (@${found.slug}).`;
+        syncSeoMeta(pageTitle, pageDesc);
         document.getElementById("catalogBadge").textContent = `Sub-Katalog Mitra • @${found.slug}`;
         document.getElementById("catalogTitle").textContent = found.display_name;
-        document.getElementById("catalogSubtitle").textContent =
-          "Pilihan produk afiliasi terkurasi oleh mitra. Klik foto kecil untuk memperbesar gambar.";
         document.getElementById("adminPanelTitle").textContent = `Panel Admin Mitra (${found.display_name})`;
-        document.getElementById("adminPanelDesc").textContent = "Tambah produk dengan tautan afiliasi Anda sendiri.";
       } else {
+        syncSeoMeta("Sub-Katalog Tidak Ditemukan", "Katalog mitra yang diminta belum terdaftar.");
         document.getElementById("catalogBadge").textContent = "Sub-Katalog Tidak Ditemukan";
         document.getElementById("catalogTitle").textContent = `Mitra "${activePartnerSlug}" Belum Terdaftar`;
-        document.getElementById("catalogSubtitle").textContent =
-          "Silakan kembali ke katalog utama atau daftar terlebih dahulu sebagai mitra.";
       }
     }
 
@@ -679,7 +924,9 @@
       );
 
       if (!supabaseClient) {
-        state.products = isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS];
+        state.products = deduplicateProducts(
+          isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS]
+        );
         renderProducts();
         return;
       }
@@ -693,18 +940,22 @@
           .order("created_at", { ascending: false });
 
         if (!error && Array.isArray(data) && data.length > 0) {
-          state.products = [...data, ...localItems];
+          state.products = deduplicateProducts([...data, ...localItems]);
         } else {
-          state.products = isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS];
+          state.products = deduplicateProducts(
+            isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS]
+          );
         }
       } catch {
-        state.products = isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS];
+        state.products = deduplicateProducts(
+          isSubCatalog ? localItems : [...localItems, ...FALLBACK_PRODUCTS]
+        );
       }
       renderProducts();
     }
 
     // =========================================================
-    // 4. RENDER PRODUK + THUMBNAIL + POP-UP ZOOM
+    // 6. RENDER PRODUK, POP-UP ZOOM, & INTERAKSI
     // =========================================================
     function getFilteredProducts() {
       const q = state.searchQuery.trim().toLowerCase();
@@ -724,28 +975,110 @@
         .sort((a, b) => (a.commission_tier === "high" ? 1 : 2) - (b.commission_tier === "high" ? 1 : 2));
     }
 
+    function resetAllFilters() {
+      state.searchQuery = "";
+      state.selectedSource = "all";
+      state.selectedCategory = "all";
+      state.selectedIntent = "";
+      document.getElementById("searchInput").value = "";
+      document.getElementById("sourceSelect").value = "all";
+      document.getElementById("categorySelect").value = "all";
+      document.querySelectorAll(".intent-chip").forEach((c) => {
+        const isAll = c.getAttribute("data-intent") === "";
+        c.className = isAll
+          ? "intent-chip px-3 py-1 rounded-full text-xs font-medium bg-amber-500 text-gray-950"
+          : "intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700";
+      });
+      renderProducts();
+    }
+
     function openImageZoomModal(item) {
-      if (!isSafeHttpUrl(item.image_url)) return;
+      if (!isSafeImageOrHttpUrl(item.image_url)) return;
       const modal = document.getElementById("imageZoomModal");
       document.getElementById("zoomModalTitle").textContent = item.title;
       document.getElementById("zoomModalImage").src = item.image_url;
       document.getElementById("zoomModalPrice").textContent = item.price_label;
-      const linkEl = document.getElementById("zoomModalLink");
       const rawLink = item.shopee_url || item.affiliate_url || "https://shopee.co.id/";
-      linkEl.href = isSafeHttpUrl(rawLink) ? rawLink : "https://shopee.co.id/";
+      document.getElementById("zoomModalLink").href = isSafeHttpUrl(rawLink) ? rawLink : "https://shopee.co.id/";
       modal.classList.remove("hidden");
+    }
+
+    function renderAdminProductManager() {
+      const listEl = document.getElementById("adminProductList");
+      const countEl = document.getElementById("adminProductCount");
+      if (!listEl || !countEl) return;
+
+      countEl.textContent = `${state.products.length} item`;
+      if (state.products.length === 0) {
+        listEl.innerHTML = `<div class="text-xs text-gray-500 py-2">Belum ada produk pada katalog ini.</div>`;
+        return;
+      }
+
+      listEl.innerHTML = state.products
+        .map((item) => `
+          <div class="flex items-center justify-between gap-2 rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2">
+            <div class="min-w-0">
+              <div class="text-xs font-semibold text-white truncate">${escapeHtml(item.title)}</div>
+              <div class="text-[11px] text-gray-400">${escapeHtml(formatAffiliateSource(item.affiliate_source))} • ${escapeHtml(item.price_label)}</div>
+            </div>
+            <button
+              type="button"
+              data-delete-id="${escapeHtml(item.id)}"
+              class="delete-prod-btn shrink-0 rounded-lg bg-rose-500/15 hover:bg-rose-500/25 text-rose-300 border border-rose-500/30 text-[11px] font-semibold px-2.5 py-1 cursor-pointer"
+            >
+              Hapus
+            </button>
+          </div>
+        `)
+        .join("");
+
+      document.querySelectorAll(".delete-prod-btn").forEach((btn) => {
+        btn.addEventListener("click", async () => {
+          const targetId = btn.getAttribute("data-delete-id");
+          state.products = state.products.filter((p) => String(p.id) !== String(targetId));
+
+          const remainingLocal = loadJsonStorage(LOCAL_PRODUCTS_KEY, []).filter(
+            (p) => String(p.id) !== String(targetId)
+          );
+          saveJsonStorage(LOCAL_PRODUCTS_KEY, remainingLocal);
+
+          if (supabaseClient && targetId && !String(targetId).startsWith("prod-") && !String(targetId).startsWith("local-")) {
+            try {
+              await supabaseClient
+                .from("affiliate_products")
+                .update({ is_active: false })
+                .eq("id", targetId);
+            } catch {}
+          }
+
+          renderProducts();
+          renderAdminProductManager();
+        });
+      });
     }
 
     function renderProducts() {
       const grid = document.getElementById("productGrid");
       const items = getFilteredProducts();
+      updateSeoStructuredData(items);
+      if (state.isAdminUnlocked) {
+        renderAdminProductManager();
+      }
 
       if (items.length === 0) {
         grid.innerHTML = `
-          <div class="glass-card rounded-2xl p-6 text-sm text-gray-400 sm:col-span-2">
-            Belum ada produk pada katalog ini. Jika Anda pemilik katalog, buka <strong>Mode Admin</strong> untuk menambahkan produk pertama.
+          <div class="glass-card rounded-2xl p-6 text-sm text-gray-400 sm:col-span-2 space-y-3">
+            <p>Belum ada produk yang cocok dengan filter saat ini.</p>
+            <button
+              id="resetFiltersEmptyBtn"
+              type="button"
+              class="rounded-xl bg-gray-800 hover:bg-gray-700 text-amber-300 border border-gray-700 text-xs font-semibold px-3.5 py-2 cursor-pointer"
+            >
+              Reset Semua Filter
+            </button>
           </div>
         `;
+        document.getElementById("resetFiltersEmptyBtn")?.addEventListener("click", resetAllFilters);
         return;
       }
 
@@ -753,7 +1086,7 @@
         .map((item) => {
           const rawLink = item.shopee_url || item.affiliate_url || "https://shopee.co.id/";
           const safeUrl = isSafeHttpUrl(rawLink) ? rawLink : "https://shopee.co.id/";
-          const hasImage = isSafeHttpUrl(item.image_url);
+          const hasImage = isSafeImageOrHttpUrl(item.image_url);
           const sourceLabel = formatAffiliateSource(item.affiliate_source || "shopee");
           const ctaLabel = sourceLabel === "Shopee" ? "Lihat di Shopee" : `Buka di ${sourceLabel}`;
 
@@ -869,7 +1202,7 @@
     }
 
     // =========================================================
-    // 5. FORM PENDAFTARAN MITRA & TAUTAN DAFTAR AFILIASI
+    // 7. PENDAFTARAN MITRA & PANEL ADMIN
     // =========================================================
     function renderAffiliateSignupLinks() {
       const box = document.getElementById("affiliateSignupLinksBox");
@@ -927,7 +1260,7 @@
         const displayName = document.getElementById("regDisplayName").value.trim();
         const slug = document.getElementById("regSlug").value.trim().toLowerCase();
         const whatsapp = document.getElementById("regWhatsapp").value.trim();
-        const pinCode = document.getElementById("regPinCode").value.trim();
+        const rawPin = document.getElementById("regPinCode").value.trim();
 
         if (!slug || slug === "main" || slug === "admin") {
           feedback.textContent = "Username tidak tersedia. Gunakan nama lain.";
@@ -936,11 +1269,12 @@
           return;
         }
 
+        const hashedPin = await sha256Hex(rawPin);
         const newPartner = {
           slug,
           display_name: displayName,
           whatsapp,
-          pin_code: pinCode,
+          pin_code: hashedPin,
           status: "active",
           tier_plan: "free"
         };
@@ -951,7 +1285,7 @@
             const { error } = await supabaseClient.from("affiliate_partners").insert([newPartner]);
             if (error) {
               feedback.textContent = error.message.includes("duplicate")
-                ? "Username URL sudah dipakai mitra lain. Silakan pilih yang lain."
+                ? "Username URL sudah dipakai mitra lain."
                 : `Gagal mendaftar: ${error.message}`;
               feedback.className = "text-xs text-rose-400";
               feedback.classList.remove("hidden");
@@ -980,25 +1314,31 @@
       });
     }
 
-    // =========================================================
-    // 6. PANEL ADMIN (SUPER ADMIN & ADMIN MITRA)
-    // =========================================================
     function syncAdminVisibility() {
       const pinBox = document.getElementById("adminPinBox");
+      const unlockedContent = document.getElementById("adminUnlockedContent");
       const form = document.getElementById("quickProductForm");
       const superControls = document.getElementById("superAdminControls");
 
       if (state.isAdminUnlocked) {
         pinBox.classList.add("hidden");
+        unlockedContent.classList.remove("hidden");
         form.classList.remove("hidden");
-        if (!isSubCatalog) {
-          superControls.classList.remove("hidden");
-        }
+        if (!isSubCatalog) superControls.classList.remove("hidden");
+        renderAdminProductManager();
       } else {
+        unlockedContent.classList.add("hidden");
         form.classList.add("hidden");
         superControls.classList.add("hidden");
         pinBox.classList.remove("hidden");
       }
+    }
+
+    function clearGallerySelection() {
+      pendingCompressedImage = null;
+      document.getElementById("prodGalleryFile").value = "";
+      document.getElementById("galleryPreviewBox").classList.add("hidden");
+      document.getElementById("imageResizeInfo").textContent = "Maks lebar/tinggi 800px";
     }
 
     function bindAdminEvents() {
@@ -1010,8 +1350,12 @@
       const pinInput = document.getElementById("adminPinInput");
       const pinFeedback = document.getElementById("adminPinFeedback");
       const quickForm = document.getElementById("quickProductForm");
+      const submitBtn = document.getElementById("submitProductBtn");
       const formStatus = document.getElementById("quickFormStatus");
       const toggleRegBtn = document.getElementById("toggleRegistrationBtn");
+      const galleryFileInput = document.getElementById("prodGalleryFile");
+      const clearPhotoBtn = document.getElementById("clearGalleryPhotoBtn");
+      const aiBtn = document.getElementById("aiEnhanceDescBtn");
 
       toggleBtn.addEventListener("click", () => {
         adminSection.classList.toggle("hidden");
@@ -1022,13 +1366,12 @@
         adminSection.classList.add("hidden");
       });
 
-      unlockBtn.addEventListener("click", () => {
+      unlockBtn.addEventListener("click", async () => {
         const enteredPin = pinInput.value;
-        const validPin = isSubCatalog
-          ? state.partnerInfo && enteredPin === state.partnerInfo.pin_code
-          : enteredPin === SUPER_ADMIN_PIN;
+        const targetPin = isSubCatalog ? state.partnerInfo?.pin_code : SUPER_ADMIN_PIN;
+        const ok = await verifyPinInput(enteredPin, targetPin);
 
-        if (validPin) {
+        if (ok) {
           state.isAdminUnlocked = true;
           pinInput.value = "";
           pinFeedback.classList.add("hidden");
@@ -1061,6 +1404,30 @@
         }
       });
 
+      galleryFileInput.addEventListener("change", async (e) => {
+        const file = e.target.files?.[0];
+        if (!file) return;
+        formStatus.textContent = "Memperkecil ukuran piksel foto...";
+        formStatus.className = "text-xs text-amber-300";
+        try {
+          const compressed = await compressGalleryImage(file);
+          pendingCompressedImage = compressed;
+          document.getElementById("galleryPreviewThumb").src = compressed.dataUrl;
+          document.getElementById("galleryPreviewMeta").textContent =
+            `Siap: ${compressed.width}x${compressed.height}px (~${compressed.sizeKb} KB)`;
+          document.getElementById("galleryPreviewBox").classList.remove("hidden");
+          document.getElementById("imageResizeInfo").textContent = `${compressed.width}x${compressed.height}px`;
+          formStatus.textContent = "Foto galeri berhasil diperkecil.";
+          formStatus.className = "text-xs text-emerald-400";
+        } catch {
+          formStatus.textContent = "Gagal memproses foto galeri.";
+          formStatus.className = "text-xs text-rose-400";
+        }
+      });
+
+      clearPhotoBtn.addEventListener("click", clearGallerySelection);
+      aiBtn.addEventListener("click", enhanceProductCopyWithAI);
+
       quickForm.addEventListener("submit", async (e) => {
         e.preventDefault();
         if (!state.isAdminUnlocked) return;
@@ -1072,7 +1439,7 @@
         const intentTag = document.getElementById("prodIntent").value;
         const commissionTier = document.getElementById("prodTier").value;
         const affiliateUrl = document.getElementById("prodAffiliateUrl").value.trim();
-        const imageUrl = document.getElementById("prodImageUrl").value.trim();
+        const manualImageUrl = document.getElementById("prodImageUrl").value.trim();
         const highlights = document.getElementById("prodHighlights").value.trim();
 
         if (!isSafeHttpUrl(affiliateUrl)) {
@@ -1081,10 +1448,23 @@
           return;
         }
 
-        if (imageUrl && !isSafeHttpUrl(imageUrl)) {
-          formStatus.textContent = "URL foto harus diawali https:// atau dikosongkan.";
+        if (manualImageUrl && !isSafeHttpUrl(manualImageUrl)) {
+          formStatus.textContent = "URL foto eksternal harus diawali https://.";
           formStatus.className = "text-xs text-rose-400";
           return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Menyimpan...";
+
+        let finalImageUrl = "";
+        let usedCloudStorage = false;
+        if (pendingCompressedImage) {
+          const uploaded = await uploadCompressedImageIfNeeded(pendingCompressedImage);
+          finalImageUrl = uploaded.url;
+          usedCloudStorage = uploaded.usedCloudStorage;
+        } else if (manualImageUrl) {
+          finalImageUrl = manualImageUrl;
         }
 
         const newItem = {
@@ -1097,7 +1477,7 @@
           price_label: priceLabel,
           commission_tier: commissionTier,
           shopee_url: affiliateUrl,
-          image_url: imageUrl || "",
+          image_url: finalImageUrl,
           highlights
         };
 
@@ -1116,7 +1496,7 @@
                   price_label: priceLabel,
                   commission_tier: commissionTier,
                   shopee_url: affiliateUrl,
-                  image_url: imageUrl || null,
+                  image_url: finalImageUrl || null,
                   highlights,
                   is_active: true
                 }
@@ -1125,7 +1505,7 @@
               .single();
 
             if (!error && data) {
-              state.products = [data, ...state.products];
+              state.products = deduplicateProducts([data, ...state.products]);
               savedToCloud = true;
             }
           } catch {}
@@ -1134,15 +1514,24 @@
         if (!savedToCloud) {
           const existingLocal = loadJsonStorage(LOCAL_PRODUCTS_KEY, []);
           saveJsonStorage(LOCAL_PRODUCTS_KEY, [newItem, ...existingLocal]);
-          state.products = [newItem, ...state.products];
+          state.products = deduplicateProducts([newItem, ...state.products]);
         }
 
         quickForm.reset();
+        clearGallerySelection();
         renderProducts();
-        formStatus.textContent = savedToCloud
-          ? "Produk & foto tersimpan ke Supabase."
-          : "Produk tersimpan di penyimpanan lokal perangkat.";
+
+        if (savedToCloud) {
+          formStatus.textContent = usedCloudStorage
+            ? "Produk & foto tersimpan ke Supabase."
+            : "Produk tersimpan ke Supabase (foto pakai pratinjau lokal).";
+        } else {
+          formStatus.textContent = "Produk tersimpan di katalog lokal perangkat.";
+        }
         formStatus.className = "text-xs text-emerald-400";
+
+        submitBtn.disabled = false;
+        submitBtn.textContent = "Simpan Produk";
       });
     }
 
@@ -1178,9 +1567,7 @@
       });
 
       document.getElementById("imageZoomModal").addEventListener("click", (e) => {
-        if (e.target.id === "imageZoomModal") {
-          e.currentTarget.classList.add("hidden");
-        }
+        if (e.target.id === "imageZoomModal") e.currentTarget.classList.add("hidden");
       });
 
       document.getElementById("copyPartnerLinkBtn").addEventListener("click", async () => {
