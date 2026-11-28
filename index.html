@@ -1679,7 +1679,10 @@
       await loadPlatformSettings();
       await loadPartnerContext();
       await loadProducts();
-    })();
+      document.getElementById("exportJsonBtn")?.addEventListener("click", exportCatalogAsJson);
+      document.getElementById("exportCsvBtn")?.addEventListener("click", exportCatalogAsCsv);
+
+    })(); 
   </script>
 </body>
 </html>
