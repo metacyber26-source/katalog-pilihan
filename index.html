@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <meta name="theme-color" content="#070a10" />
-  <title>Mesin Rekomendasi & Katalog Multi-Afiliasi</title>
-  <meta id="meta-description" name="description" content="Katalog rekomendasi produk terkurasi dari berbagai mitra afiliasi dengan pratinjau foto, filter kebutuhan, dan panduan pilihan praktis." />
+  <title>Pusat Rekomendasi Alat Usaha UMKM & Tools Digital Bisnis</title>
+  <meta id="meta-description" name="description" content="Katalog rekomendasi jangka panjang untuk peralatan usaha UMKM, mesin kemasan, hosting, dan software bisnis dengan panduan praktis." />
   <meta name="robots" content="index, follow" />
   <link id="canonical-link" rel="canonical" href="" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="Mesin Rekomendasi & Katalog Multi-Afiliasi" />
-  <meta property="og:description" content="Temukan produk pilihan terkurasi dari berbagai afiliasi secara cepat dan praktis." />
+  <meta property="og:title" content="Pusat Rekomendasi Alat Usaha UMKM & Tools Digital Bisnis" />
+  <meta property="og:description" content="Kurasi alat usaha tahan lama dan tools digital berlangganan untuk operasional bisnis jangka panjang." />
   <script id="seo-jsonld" type="application/ld+json">{}</script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
@@ -34,7 +34,7 @@
       <div class="space-y-1.5">
         <div class="flex flex-wrap items-center gap-2">
           <span id="catalogBadge" class="inline-block text-[11px] font-semibold uppercase tracking-wider px-2.5 py-1 rounded-full bg-amber-500/15 text-amber-300 border border-amber-400/20">
-            Katalog Kurasi Multi-Afiliasi
+            Katalog Evergreen • UMKM & Digital
           </span>
           <a
             id="backToMainBtn"
@@ -45,10 +45,10 @@
           </a>
         </div>
         <h1 id="catalogTitle" class="text-xl sm:text-2xl font-bold text-white">
-          Temukan Barang & Solusi Tepat Sesuai Kebutuhan
+          Alat Usaha UMKM & Tools Digital Bisnis
         </h1>
         <p id="catalogSubtitle" class="text-xs sm:text-sm text-gray-400">
-          Rekomendasi terkurasi dari berbagai mitra afiliasi terpercaya. Klik foto kecil untuk memperbesar sebelum membuka tautan.
+          Kurasi perangkat usaha tahan lama dan layanan digital jangka panjang. Klik foto untuk memperbesar sebelum membuka tautan.
         </p>
       </div>
 
@@ -145,22 +145,22 @@
         <form id="quickProductForm" class="space-y-3">
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
-              <label for="prodTitle" class="block text-xs text-gray-300 mb-1">Nama Produk / Penawaran</label>
+              <label for="prodTitle" class="block text-xs text-gray-300 mb-1">Nama Alat Usaha / Layanan</label>
               <input
                 id="prodTitle"
                 type="text"
                 required
-                placeholder="Contoh: Jas Hujan Setelan PVC Tebal"
+                placeholder="Contoh: Printer Kasir Thermal 80mm USB + Bluetooth"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               />
             </div>
             <div>
-              <label for="prodPriceLabel" class="block text-xs text-gray-300 mb-1">Label Harga / Estimasi</label>
+              <label for="prodPriceLabel" class="block text-xs text-gray-300 mb-1">Label Harga / Skema Komisi</label>
               <input
                 id="prodPriceLabel"
                 type="text"
                 required
-                placeholder="Contoh: Rp63.000"
+                placeholder="Contoh: Rp245.000 • Komisi Langsung"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               />
             </div>
@@ -168,16 +168,16 @@
 
           <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
             <div>
-              <label for="prodSource" class="block text-xs text-gray-300 mb-1">Sumber Afiliasi</label>
+              <label for="prodSource" class="block text-xs text-gray-300 mb-1">Jalur Program Afiliasi</label>
               <select
                 id="prodSource"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               >
-                <option value="shopee">Shopee</option>
-                <option value="tokopedia">Tokopedia</option>
-                <option value="tiktok_shop">TikTok Shop</option>
-                <option value="digital_product">Produk Digital</option>
-                <option value="other_partner">Mitra Lainnya</option>
+                <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
+                <option value="saas_recurring">Software / SaaS (Berulang)</option>
+                <option value="affiliate_network">Jaringan Afiliasi Resmi</option>
+                <option value="distributor_direct">Distributor Utama</option>
+                <option value="shopee">Shopee (Opsional)</option>
               </select>
             </div>
             <div>
@@ -186,21 +186,21 @@
                 id="prodCategory"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               >
-                <option value="mobile_setup">Aksesori HP & Kerja</option>
-                <option value="home_desk">Meja Kerja & Rumah</option>
-                <option value="digital_tools">Tools & Produk Digital</option>
-                <option value="daily_utility">Kebutuhan Harian</option>
+                <option value="pos_retail">Alat Kasir & Toko</option>
+                <option value="packaging_umkm">Mesin Kemasan & UMKM</option>
+                <option value="hosting_web">Hosting & Web Bisnis</option>
+                <option value="saas_productivity">Software & Produktivitas</option>
               </select>
             </div>
             <div>
-              <label for="prodIntent" class="block text-xs text-gray-300 mb-1">Tag Niat Belanja</label>
+              <label for="prodIntent" class="block text-xs text-gray-300 mb-1">Tag Kebutuhan Bisnis</label>
               <select
                 id="prodIntent"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               >
-                <option value="hemat_waktu">hemat_waktu (Cepat & Praktis)</option>
-                <option value="value_budget">value_budget (Ramah Kantong)</option>
-                <option value="tahan_lama">tahan_lama (Fokus Awet)</option>
+                <option value="hemat_waktu">hemat_waktu (Percepat Operasional)</option>
+                <option value="value_budget">value_budget (Modal Efisien)</option>
+                <option value="tahan_lama">tahan_lama (Fokus Awet Jangka Panjang)</option>
               </select>
             </div>
             <div>
@@ -216,12 +216,12 @@
           </div>
 
           <div>
-            <label for="prodAffiliateUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi Resmi (HTTPS)</label>
+            <label for="prodAffiliateUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi / Mitra Resmi (HTTPS)</label>
             <input
               id="prodAffiliateUrl"
               type="url"
               required
-              placeholder="https://s.shopee.co.id/..."
+              placeholder="https://..."
               class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
             />
           </div>
@@ -280,7 +280,7 @@
               id="prodHighlights"
               type="text"
               required
-              placeholder="Contoh: Bahan PVC 0.25 anti rembes, celana full sealer."
+              placeholder="Contoh: Cetak struk/resi cepat tanpa tinta, suku cadang mudah didapat."
               class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
             />
           </div>
@@ -341,29 +341,29 @@
         <input
           id="searchInput"
           type="text"
-          placeholder="Cari kebutuhan: jas hujan, kabel charger, stand hp..."
+          placeholder="Cari: printer kasir, sealer, timbangan, hosting, kasir..."
           class="flex-1 rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white placeholder-gray-500 focus:outline-none focus:border-amber-400"
         />
         <select
           id="sourceSelect"
           class="rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
         >
-          <option value="all">Semua Afiliasi</option>
-          <option value="shopee">Shopee</option>
-          <option value="tokopedia">Tokopedia</option>
-          <option value="tiktok_shop">TikTok Shop</option>
-          <option value="digital_product">Produk Digital</option>
-          <option value="other_partner">Mitra Lainnya</option>
+          <option value="all">Semua Jalur Mitra</option>
+          <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
+          <option value="saas_recurring">Software / SaaS (Berulang)</option>
+          <option value="affiliate_network">Jaringan Afiliasi Resmi</option>
+          <option value="distributor_direct">Distributor Utama</option>
+          <option value="shopee">Shopee (Opsional)</option>
         </select>
         <select
           id="categorySelect"
           class="rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
         >
           <option value="all">Semua Kategori</option>
-          <option value="mobile_setup">Aksesori HP & Kerja</option>
-          <option value="home_desk">Meja Kerja & Rumah</option>
-          <option value="digital_tools">Tools & Produk Digital</option>
-          <option value="daily_utility">Kebutuhan Harian</option>
+          <option value="pos_retail">Alat Kasir & Toko</option>
+          <option value="packaging_umkm">Mesin Kemasan & UMKM</option>
+          <option value="hosting_web">Hosting & Web Bisnis</option>
+          <option value="saas_productivity">Software & Produktivitas</option>
         </select>
       </div>
 
@@ -373,13 +373,13 @@
           Semua Rekomendasi
         </button>
         <button data-intent="hemat_waktu" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
-          Cepat & Praktis
+          Percepat Operasional
         </button>
         <button data-intent="value_budget" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
-          Ramah Kantong
+          Modal Efisien
         </button>
         <button data-intent="tahan_lama" class="intent-chip px-3 py-1 rounded-full text-xs font-medium bg-gray-800 text-gray-300 hover:bg-gray-700">
-          Fokus Awet
+          Fokus Awet Jangka Panjang
         </button>
       </div>
     </section>
@@ -387,15 +387,15 @@
     <!-- Product Grid -->
     <section id="productGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-4">
       <div class="glass-card rounded-2xl p-5 text-sm text-gray-400">
-        Memuat daftar produk pilihan...
+        Memuat daftar rekomendasi jangka panjang...
       </div>
     </section>
 
     <!-- Transparent Disclosure Footer -->
     <footer class="glass-card rounded-2xl p-4 text-xs text-gray-400 leading-relaxed space-y-1.5">
-      <p class="font-semibold text-gray-300">Informasi Tautan Afiliasi & Sub-Katalog</p>
+      <p class="font-semibold text-gray-300">Informasi Program Mitra Jangka Panjang & Sub-Katalog</p>
       <p>
-        Sebagian tautan pada halaman ini merupakan tautan afiliasi dari berbagai mitra (termasuk Shopee dan mitra lainnya). Setiap sub-katalog mitra (<code class="text-gray-300">?mitra=nama</code>) dikelola mandiri oleh pemilik tautan afiliasi masing-masing.
+        Katalog ini mengutamakan rekomendasi peralatan usaha UMKM dan layanan digital berumur panjang dari mitra resmi, jaringan afiliasi, maupun penyedia berlangganan. Setiap sub-katalog mitra (<code class="text-gray-300">?mitra=nama</code>) dikelola mandiri oleh pemilik tautan masing-masing.
       </p>
     </footer>
   </div>
@@ -425,7 +425,7 @@
           rel="noopener noreferrer"
           class="rounded-xl bg-amber-500 hover:bg-amber-400 text-gray-950 font-bold text-xs px-4 py-2 transition"
         >
-          Buka Tautan Produk
+          Buka Tautan Mitra
         </a>
       </div>
     </div>
@@ -437,7 +437,7 @@
       <div class="flex items-center justify-between border-b border-gray-800 pb-3">
         <div>
           <h3 class="text-base font-bold text-emerald-400">Daftar Katalog Mitra Gratis</h3>
-          <p class="text-xs text-gray-400">Buat halaman katalog afiliasi Anda sendiri dalam hitungan detik.</p>
+          <p class="text-xs text-gray-400">Buat halaman katalog afiliasi jangka panjang Anda sendiri.</p>
         </div>
         <button
           id="closeRegisterModalBtn"
@@ -449,9 +449,9 @@
       </div>
 
       <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3.5 space-y-2.5">
-        <div class="text-xs font-bold text-amber-300">Belum Terdaftar sebagai Afiliator?</div>
+        <div class="text-xs font-bold text-amber-300">Jalur Program Afiliasi Berbasis Web</div>
         <p class="text-[11px] text-gray-300 leading-relaxed">
-          Daftar dulu ke program afiliasi resmi agar Anda mendapatkan link produk atas nama akun Anda sendiri:
+          Gunakan tautan berikut untuk mendaftar ke jaringan afiliasi & penyedia layanan jangka panjang yang mendukung promosi melalui website/katalog:
         </p>
         <div id="affiliateSignupLinksBox" class="flex flex-wrap gap-2"></div>
       </div>
@@ -463,7 +463,7 @@
             id="regDisplayName"
             type="text"
             required
-            placeholder="Contoh: Katalog Pilihan Budi"
+            placeholder="Contoh: Katalog Alat Usaha Budi"
             class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-emerald-400"
           />
         </div>
@@ -526,19 +526,17 @@
     const SUPABASE_ANON_KEY = "sb_publishable__vaGe8raiv10gzz-rjPAag_LOXx7WK4";
     const SUPER_ADMIN_PIN = "I$kanB15";
 
-    // Opsional: isi Gemini API Key jika ingin perapihan deskripsi otomatis via AI
     const GEMINI_API_KEY = "";
     const GEMINI_MODEL = "gemini-2.5-flash";
 
-    // Batas ukuran piksel foto otomatis saat ambil dari galeri HP
     const MAX_IMAGE_DIMENSION = 800;
     const IMAGE_JPEG_QUALITY = 0.72;
 
     const AFFILIATE_SIGNUP_LINKS = [
-      { label: "Daftar Shopee Affiliate", url: "https://s.shopee.co.id/30puFebh5p", active: true },
-      { label: "Daftar Tokopedia Affiliate", url: "", active: false },
-      { label: "Daftar TikTok Shop Affiliate", url: "", active: false },
-      { label: "Daftar Mitra Produk Digital", url: "", active: false }
+      { label: "Involve Asia (Brand & Pabrik)", url: "https://involve.asia/", active: true },
+      { label: "PartnerStack (Software & SaaS)", url: "https://partnerstack.com/", active: true },
+      { label: "Impact.com (Brand Global)", url: "https://impact.com/", active: true },
+      { label: "Shopee Affiliate (Opsional)", url: "https://s.shopee.co.id/30puFebh5p", active: true }
     ];
 
     const LOCAL_PRODUCTS_KEY = "multi_affiliate_products_v4";
@@ -546,39 +544,65 @@
     const LOCAL_SETTINGS_KEY = "multi_affiliate_settings_v4";
 
     const AFFILIATE_LABELS = {
-      shopee: "Shopee",
-      tokopedia: "Tokopedia",
-      tiktok_shop: "TikTok Shop",
-      digital_product: "Produk Digital",
-      other_partner: "Mitra Afiliasi"
+      factory_direct: "Pabrik / Prinsipal Resmi",
+      saas_recurring: "Software / SaaS (Berulang)",
+      affiliate_network: "Jaringan Afiliasi Resmi",
+      distributor_direct: "Distributor Utama",
+      shopee: "Shopee"
     };
 
     const FALLBACK_PRODUCTS = [
       {
-        id: "prod-01",
+        id: "prod-umkm-01",
         partner_slug: "main",
-        title: "Kabel USB-C Fast Charging Braided 1.5m",
-        affiliate_source: "shopee",
-        category: "mobile_setup",
-        intent_tag: "tahan_lama",
-        price_label: "Estimasi Rp25.000 - Rp45.000",
+        title: "Printer Kasir & Resi Termal 80mm USB + Bluetooth",
+        affiliate_source: "affiliate_network",
+        category: "pos_retail",
+        intent_tag: "hemat_waktu",
+        price_label: "Estimasi Rp240.000 - Rp380.000",
         commission_tier: "high",
-        shopee_url: "https://shopee.co.id/",
+        shopee_url: "https://involve.asia/",
         image_url: "",
-        highlights: "Lapisan anyaman kuat, nyaman dipakai sambil mengisi daya di HP."
+        highlights: "Cetak struk dan label pengiriman tanpa tinta, mempercepat antrean kasir dan packing."
       },
       {
-        id: "prod-02",
+        id: "prod-umkm-02",
         partner_slug: "main",
-        title: "Holder HP Lipat Aluminium Anti Selip",
-        affiliate_source: "tokopedia",
-        category: "mobile_setup",
-        intent_tag: "hemat_waktu",
-        price_label: "Estimasi Rp30.000 - Rp65.000",
+        title: "Impulse Sealer Mesin Press Plastik Kemasan 30cm",
+        affiliate_source: "factory_direct",
+        category: "packaging_umkm",
+        intent_tag: "tahan_lama",
+        price_label: "Estimasi Rp135.000 - Rp220.000",
         commission_tier: "high",
-        shopee_url: "https://www.tokopedia.com/",
+        shopee_url: "https://involve.asia/",
         image_url: "",
-        highlights: "Sudut pandang stabil untuk membaca, mengetik, atau video call."
+        highlights: "Segel kemasan makanan dan produk kering lebih rapat, elemen pemanas mudah diganti."
+      },
+      {
+        id: "prod-saas-03",
+        partner_slug: "main",
+        title: "Cloud Hosting & Domain Bisnis Jangka Panjang",
+        affiliate_source: "saas_recurring",
+        category: "hosting_web",
+        intent_tag: "tahan_lama",
+        price_label: "Langganan Tahunan • Komisi Berulang",
+        commission_tier: "high",
+        shopee_url: "https://partnerstack.com/",
+        image_url: "",
+        highlights: "Infrastruktur web stabil untuk katalog, toko online, dan email profesional usaha."
+      },
+      {
+        id: "prod-saas-04",
+        partner_slug: "main",
+        title: "Platform Software & Alat Produktivitas Bisnis",
+        affiliate_source: "saas_recurring",
+        category: "saas_productivity",
+        intent_tag: "value_budget",
+        price_label: "Paket Bulanan/Tahunan • Recurring",
+        commission_tier: "standard",
+        shopee_url: "https://partnerstack.com/",
+        image_url: "",
+        highlights: "Membantu tim mengelola operasional, alur kerja, dan laporan bisnis secara konsisten."
       }
     ];
 
@@ -803,14 +827,14 @@
         } catch {}
       }
 
-      const base = currentDesc || `${title} pilihan praktis untuk kebutuhan sehari-hari`;
+      const base = currentDesc || `${title} pilihan praktis untuk operasional usaha`;
       const cleanBase = base.replace(/\s+/g, " ").replace(/[.!]+$/, "");
       const intentNote =
         intentTag === "hemat_waktu"
-          ? "mudah digunakan dan menghemat waktu."
+          ? "mempercepat alur kerja harian."
           : intentTag === "value_budget"
-          ? "tetap ramah di kantong."
-          : "dirancang agar awet dipakai.";
+          ? "menjaga modal usaha tetap efisien."
+          : "mendukung penggunaan jangka panjang.";
       document.getElementById("prodHighlights").value = `${cleanBase}, ${intentNote}`;
       statusEl.textContent = "Teks dirapikan otomatis.";
       statusEl.className = "text-xs text-emerald-400";
@@ -823,7 +847,7 @@
       const schemaData = {
         "@context": "https://schema.org",
         "@type": "ItemList",
-        name: document.getElementById("catalogTitle")?.textContent || "Katalog Produk Pilihan",
+        name: document.getElementById("catalogTitle")?.textContent || "Katalog Alat Usaha & Tools Digital",
         numberOfItems: items.length,
         itemListElement: items.slice(0, 20).map((item, idx) => {
           const rawLink = item.shopee_url || item.affiliate_url || window.location.href;
@@ -897,8 +921,8 @@
       if (!isSubCatalog) {
         state.partnerInfo = { slug: "main", display_name: "Katalog Utama", pin_code: SUPER_ADMIN_PIN };
         syncSeoMeta(
-          "Mesin Rekomendasi & Katalog Multi-Afiliasi",
-          "Katalog rekomendasi produk terkurasi dari berbagai mitra afiliasi dengan pratinjau foto, filter kebutuhan, dan panduan pilihan praktis."
+          "Pusat Rekomendasi Alat Usaha UMKM & Tools Digital Bisnis",
+          "Katalog rekomendasi jangka panjang untuk peralatan usaha UMKM, mesin kemasan, hosting, dan software bisnis dengan panduan praktis."
         );
         return;
       }
@@ -923,8 +947,8 @@
 
       state.partnerInfo = found;
       if (found) {
-        const pageTitle = `${found.display_name} — Katalog Pilihan`;
-        const pageDesc = `Koleksi rekomendasi produk afiliasi terkurasi oleh ${found.display_name} (@${found.slug}).`;
+        const pageTitle = `${found.display_name} — Katalog Alat Usaha & Digital`;
+        const pageDesc = `Koleksi rekomendasi alat usaha dan tools digital oleh ${found.display_name} (@${found.slug}).`;
         syncSeoMeta(pageTitle, pageDesc);
         document.getElementById("catalogBadge").textContent = `Sub-Katalog Mitra • @${found.slug}`;
         document.getElementById("catalogTitle").textContent = found.display_name;
@@ -979,7 +1003,7 @@
       const q = state.searchQuery.trim().toLowerCase();
       return state.products
         .filter((item) => {
-          const itemSource = item.affiliate_source || "shopee";
+          const itemSource = item.affiliate_source || "affiliate_network";
           const matchesSource = state.selectedSource === "all" || itemSource === state.selectedSource;
           const matchesCategory = state.selectedCategory === "all" || item.category === state.selectedCategory;
           const matchesIntent = !state.selectedIntent || item.intent_tag === state.selectedIntent;
@@ -1016,8 +1040,8 @@
       document.getElementById("zoomModalTitle").textContent = item.title;
       document.getElementById("zoomModalImage").src = item.image_url;
       document.getElementById("zoomModalPrice").textContent = item.price_label;
-      const rawLink = item.shopee_url || item.affiliate_url || "https://shopee.co.id/";
-      document.getElementById("zoomModalLink").href = isSafeHttpUrl(rawLink) ? rawLink : "https://shopee.co.id/";
+      const rawLink = item.shopee_url || item.affiliate_url || "https://involve.asia/";
+      document.getElementById("zoomModalLink").href = isSafeHttpUrl(rawLink) ? rawLink : "https://involve.asia/";
       modal.classList.remove("hidden");
     }
 
@@ -1086,7 +1110,7 @@
       if (items.length === 0) {
         grid.innerHTML = `
           <div class="glass-card rounded-2xl p-6 text-sm text-gray-400 sm:col-span-2 space-y-3">
-            <p>Belum ada produk yang cocok dengan filter saat ini.</p>
+            <p>Belum ada item yang cocok dengan filter saat ini.</p>
             <button
               id="resetFiltersEmptyBtn"
               type="button"
@@ -1102,11 +1126,11 @@
 
       grid.innerHTML = items
         .map((item) => {
-          const rawLink = item.shopee_url || item.affiliate_url || "https://shopee.co.id/";
-          const safeUrl = isSafeHttpUrl(rawLink) ? rawLink : "https://shopee.co.id/";
+          const rawLink = item.shopee_url || item.affiliate_url || "https://involve.asia/";
+          const safeUrl = isSafeHttpUrl(rawLink) ? rawLink : "https://involve.asia/";
           const hasImage = isSafeImageOrHttpUrl(item.image_url);
-          const sourceLabel = formatAffiliateSource(item.affiliate_source || "shopee");
-          const ctaLabel = sourceLabel === "Shopee" ? "Lihat di Shopee" : `Buka di ${sourceLabel}`;
+          const sourceLabel = formatAffiliateSource(item.affiliate_source || "affiliate_network");
+          const ctaLabel = sourceLabel === "Shopee" ? "Lihat di Shopee" : `Buka Tautan (${sourceLabel.split(" ")[0]})`;
 
           const thumbHtml = hasImage
             ? `
@@ -1553,7 +1577,7 @@
       });
     }
 
-        function triggerFileDownload(filename, content, mimeType) {
+    function triggerFileDownload(filename, content, mimeType) {
       const blob = new Blob([content], { type: mimeType });
       const url = URL.createObjectURL(blob);
       const a = document.createElement("a");
@@ -1603,7 +1627,7 @@
           item.id,
           item.partner_slug || activePartnerSlug,
           item.title,
-          item.affiliate_source || "shopee",
+          item.affiliate_source || "affiliate_network",
           item.category || "",
           item.intent_tag || "",
           item.price_label || "",
@@ -1681,8 +1705,7 @@
       await loadProducts();
       document.getElementById("exportJsonBtn")?.addEventListener("click", exportCatalogAsJson);
       document.getElementById("exportCsvBtn")?.addEventListener("click", exportCatalogAsCsv);
-
-    })(); 
+    })();
   </script>
 </body>
 </html>
