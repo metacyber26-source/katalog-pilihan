@@ -160,7 +160,7 @@
                 id="prodPriceLabel"
                 type="text"
                 required
-                placeholder="Contoh: Rp245.000 • Komisi Langsung"
+                placeholder="Contoh: Langganan Tahunan • Komisi Berulang"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               />
             </div>
@@ -173,11 +173,10 @@
                 id="prodSource"
                 class="w-full rounded-xl bg-gray-950/90 border border-gray-800 px-3 py-2 text-sm text-white focus:outline-none focus:border-amber-400"
               >
-                <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
+                <option value="affiliate_network">Jaringan Afiliasi (Involve Asia)</option>
                 <option value="saas_recurring">Software / SaaS (Berulang)</option>
-                <option value="affiliate_network">Jaringan Afiliasi Resmi</option>
+                <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
                 <option value="distributor_direct">Distributor Utama</option>
-                <option value="shopee">Shopee (Opsional)</option>
               </select>
             </div>
             <div>
@@ -216,7 +215,7 @@
           </div>
 
           <div>
-            <label for="prodAffiliateUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi / Mitra Resmi (HTTPS)</label>
+            <label for="prodAffiliateUrl" class="block text-xs text-gray-300 mb-1">Link Afiliasi Jangka Panjang (HTTPS)</label>
             <input
               id="prodAffiliateUrl"
               type="url"
@@ -349,11 +348,10 @@
           class="rounded-xl bg-gray-950/90 border border-gray-800 px-3.5 py-2.5 text-sm text-white focus:outline-none focus:border-amber-400"
         >
           <option value="all">Semua Jalur Mitra</option>
-          <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
+          <option value="affiliate_network">Jaringan Afiliasi (Involve Asia)</option>
           <option value="saas_recurring">Software / SaaS (Berulang)</option>
-          <option value="affiliate_network">Jaringan Afiliasi Resmi</option>
+          <option value="factory_direct">Pabrik / Prinsipal Resmi</option>
           <option value="distributor_direct">Distributor Utama</option>
-          <option value="shopee">Shopee (Opsional)</option>
         </select>
         <select
           id="categorySelect"
@@ -395,7 +393,7 @@
     <footer class="glass-card rounded-2xl p-4 text-xs text-gray-400 leading-relaxed space-y-1.5">
       <p class="font-semibold text-gray-300">Informasi Program Mitra Jangka Panjang & Sub-Katalog</p>
       <p>
-        Katalog ini mengutamakan rekomendasi peralatan usaha UMKM dan layanan digital berumur panjang dari mitra resmi, jaringan afiliasi, maupun penyedia berlangganan. Setiap sub-katalog mitra (<code class="text-gray-300">?mitra=nama</code>) dikelola mandiri oleh pemilik tautan masing-masing.
+        Katalog ini mengutamakan rekomendasi peralatan usaha UMKM dan layanan digital jangka panjang dari jaringan afiliasi maupun penyedia layanan berlangganan. Setiap sub-katalog mitra (<code class="text-gray-300">?mitra=nama</code>) dikelola mandiri oleh pemilik tautan masing-masing.
       </p>
     </footer>
   </div>
@@ -449,9 +447,9 @@
       </div>
 
       <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3.5 space-y-2.5">
-        <div class="text-xs font-bold text-amber-300">Jalur Program Afiliasi Berbasis Web</div>
+        <div class="text-xs font-bold text-amber-300">Jalur Program Afiliasi Jangka Panjang</div>
         <p class="text-[11px] text-gray-300 leading-relaxed">
-          Gunakan tautan berikut untuk mendaftar ke jaringan afiliasi & penyedia layanan jangka panjang yang mendukung promosi melalui website/katalog:
+          Gunakan tautan berikut untuk mendaftar ke jaringan afiliasi & penyedia layanan berlangganan jangka panjang berbasis web:
         </p>
         <div id="affiliateSignupLinksBox" class="flex flex-wrap gap-2"></div>
       </div>
@@ -519,9 +517,6 @@
   </div>
 
   <script>
-    // =========================================================
-    // 1. KONFIGURASI UTAMA PLATFORM & AI
-    // =========================================================
     const SUPABASE_URL = "https://nvjimdkswoxvlnlapibw.supabase.co";
     const SUPABASE_ANON_KEY = "sb_publishable__vaGe8raiv10gzz-rjPAag_LOXx7WK4";
     const SUPER_ADMIN_PIN = "I$kanB15";
@@ -533,22 +528,20 @@
     const IMAGE_JPEG_QUALITY = 0.72;
 
     const AFFILIATE_SIGNUP_LINKS = [
-      { label: "Involve Asia (Brand & Pabrik)", url: "https://involve.asia/", active: true },
-      { label: "PartnerStack (Software & SaaS)", url: "https://partnerstack.com/", active: true },
-      { label: "Impact.com (Brand Global)", url: "https://impact.com/", active: true },
-      { label: "Shopee Affiliate (Opsional)", url: "https://s.shopee.co.id/30puFebh5p", active: true }
+      { label: "Involve Asia", url: "https://involve.asia/", active: true },
+      { label: "PartnerStack (SaaS)", url: "https://partnerstack.com/", active: true },
+      { label: "Impact.com", url: "https://impact.com/", active: true }
     ];
 
-    const LOCAL_PRODUCTS_KEY = "multi_affiliate_products_v4";
-    const LOCAL_PARTNERS_KEY = "multi_affiliate_partners_v4";
-    const LOCAL_SETTINGS_KEY = "multi_affiliate_settings_v4";
+    const LOCAL_PRODUCTS_KEY = "multi_affiliate_products_v5";
+    const LOCAL_PARTNERS_KEY = "multi_affiliate_partners_v5";
+    const LOCAL_SETTINGS_KEY = "multi_affiliate_settings_v5";
 
     const AFFILIATE_LABELS = {
-      factory_direct: "Pabrik / Prinsipal Resmi",
-      saas_recurring: "Software / SaaS (Berulang)",
-      affiliate_network: "Jaringan Afiliasi Resmi",
-      distributor_direct: "Distributor Utama",
-      shopee: "Shopee"
+      affiliate_network: "Involve Asia / Jaringan",
+      saas_recurring: "Software / SaaS",
+      factory_direct: "Pabrik / Prinsipal",
+      distributor_direct: "Distributor Utama"
     };
 
     const FALLBACK_PRODUCTS = [
@@ -559,11 +552,11 @@
         affiliate_source: "affiliate_network",
         category: "pos_retail",
         intent_tag: "hemat_waktu",
-        price_label: "Estimasi Rp240.000 - Rp380.000",
+        price_label: "Rekomendasi Operasional",
         commission_tier: "high",
-        shopee_url: "https://involve.asia/",
+        affiliate_url: "https://involve.asia/",
         image_url: "",
-        highlights: "Cetak struk dan label pengiriman tanpa tinta, mempercepat antrean kasir dan packing."
+        highlights: "Cetak struk dan label tanpa tinta, mempercepat alur kasir dan pengemasan usaha."
       },
       {
         id: "prod-umkm-02",
@@ -572,11 +565,11 @@
         affiliate_source: "factory_direct",
         category: "packaging_umkm",
         intent_tag: "tahan_lama",
-        price_label: "Estimasi Rp135.000 - Rp220.000",
+        price_label: "Fokus Keawetan",
         commission_tier: "high",
-        shopee_url: "https://involve.asia/",
+        affiliate_url: "https://involve.asia/",
         image_url: "",
-        highlights: "Segel kemasan makanan dan produk kering lebih rapat, elemen pemanas mudah diganti."
+        highlights: "Menyegel kemasan produk lebih rapi dengan elemen pemanas yang mudah diganti."
       },
       {
         id: "prod-saas-03",
@@ -585,30 +578,27 @@
         affiliate_source: "saas_recurring",
         category: "hosting_web",
         intent_tag: "tahan_lama",
-        price_label: "Langganan Tahunan • Komisi Berulang",
+        price_label: "Langganan • Berulang",
         commission_tier: "high",
-        shopee_url: "https://partnerstack.com/",
+        affiliate_url: "https://partnerstack.com/",
         image_url: "",
-        highlights: "Infrastruktur web stabil untuk katalog, toko online, dan email profesional usaha."
+        highlights: "Fondasi website katalog, toko mandiri, dan email bisnis jangka panjang."
       },
       {
         id: "prod-saas-04",
         partner_slug: "main",
-        title: "Platform Software & Alat Produktivitas Bisnis",
+        title: "Software Produktivitas & Operasional Tim",
         affiliate_source: "saas_recurring",
         category: "saas_productivity",
         intent_tag: "value_budget",
-        price_label: "Paket Bulanan/Tahunan • Recurring",
+        price_label: "Berlangganan",
         commission_tier: "standard",
-        shopee_url: "https://partnerstack.com/",
+        affiliate_url: "https://partnerstack.com/",
         image_url: "",
-        highlights: "Membantu tim mengelola operasional, alur kerja, dan laporan bisnis secara konsisten."
+        highlights: "Membantu merapikan alur kerja, catatan tugas, dan operasional harian."
       }
     ];
 
-    // =========================================================
-    // 2. KONTEKS SUB-KATALOG, HASHING PIN, & STATE
-    // =========================================================
     const urlParams = new URLSearchParams(window.location.search);
     const rawMitraParam = (urlParams.get("mitra") || "").trim().toLowerCase().replace(/[^a-z0-9_-]/g, "");
     const activePartnerSlug = rawMitraParam || "main";
@@ -696,8 +686,12 @@
       }
     }
 
+    function getItemLink(item) {
+      return item.affiliate_url || item.shopee_url || "https://involve.asia/";
+    }
+
     function formatAffiliateSource(sourceKey) {
-      return AFFILIATE_LABELS[sourceKey] || "Mitra Afiliasi";
+      return AFFILIATE_LABELS[sourceKey] || "Mitra Jangka Panjang";
     }
 
     function escapeHtml(value) {
@@ -712,16 +706,13 @@
     function deduplicateProducts(list) {
       const seen = new Set();
       return list.filter((item) => {
-        const key = String(item.id || `${item.title}-${item.shopee_url}`);
+        const key = String(item.id || `${item.title}-${getItemLink(item)}`);
         if (seen.has(key)) return false;
         seen.add(key);
         return true;
       });
     }
 
-    // =========================================================
-    // 3. AUTO-RESIZE PIKSEL FOTO DARI GALERI HP
-    // =========================================================
     function compressGalleryImage(file) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -785,9 +776,6 @@
       return { url: compressed.dataUrl, usedCloudStorage: false };
     }
 
-    // =========================================================
-    // 4. ASISTEN TEKS AI & SEO STRUCTURED DATA (JSON-LD)
-    // =========================================================
     async function enhanceProductCopyWithAI() {
       const title = document.getElementById("prodTitle").value.trim();
       const sourceLabel = formatAffiliateSource(document.getElementById("prodSource").value);
@@ -850,7 +838,7 @@
         name: document.getElementById("catalogTitle")?.textContent || "Katalog Alat Usaha & Tools Digital",
         numberOfItems: items.length,
         itemListElement: items.slice(0, 20).map((item, idx) => {
-          const rawLink = item.shopee_url || item.affiliate_url || window.location.href;
+          const rawLink = getItemLink(item);
           return {
             "@type": "ListItem",
             position: idx + 1,
@@ -873,9 +861,6 @@
       jsonLdEl.textContent = JSON.stringify(schemaData);
     }
 
-    // =========================================================
-    // 5. MUAT PENGATURAN, MITRA, & PRODUK
-    // =========================================================
     async function loadPlatformSettings() {
       if (supabaseClient) {
         try {
@@ -976,7 +961,7 @@
       try {
         const { data, error } = await supabaseClient
           .from("affiliate_products")
-          .select("id, partner_slug, title, affiliate_source, category, intent_tag, price_label, commission_tier, shopee_url, image_url, highlights")
+          .select("id, partner_slug, title, affiliate_source, category, intent_tag, price_label, commission_tier, affiliate_url, image_url, highlights")
           .eq("is_active", true)
           .eq("partner_slug", activePartnerSlug)
           .order("created_at", { ascending: false });
@@ -996,9 +981,6 @@
       renderProducts();
     }
 
-    // =========================================================
-    // 6. RENDER PRODUK, POP-UP ZOOM, & INTERAKSI
-    // =========================================================
     function getFilteredProducts() {
       const q = state.searchQuery.trim().toLowerCase();
       return state.products
@@ -1014,7 +996,7 @@
             formatAffiliateSource(itemSource).toLowerCase().includes(q);
           return matchesSource && matchesCategory && matchesIntent && matchesSearch;
         })
-        .sort((a, b) => (a.commission_tier === "high" ? 1 : 2) - (b.commission_tier === "high" ? 1 : 2));
+        .sort((a, b) => (a.commission_tier === "high" ? 0 : 1) - (b.commission_tier === "high" ? 0 : 1));
     }
 
     function resetAllFilters() {
@@ -1040,7 +1022,7 @@
       document.getElementById("zoomModalTitle").textContent = item.title;
       document.getElementById("zoomModalImage").src = item.image_url;
       document.getElementById("zoomModalPrice").textContent = item.price_label;
-      const rawLink = item.shopee_url || item.affiliate_url || "https://involve.asia/";
+      const rawLink = getItemLink(item);
       document.getElementById("zoomModalLink").href = isSafeHttpUrl(rawLink) ? rawLink : "https://involve.asia/";
       modal.classList.remove("hidden");
     }
@@ -1126,11 +1108,11 @@
 
       grid.innerHTML = items
         .map((item) => {
-          const rawLink = item.shopee_url || item.affiliate_url || "https://involve.asia/";
+          const rawLink = getItemLink(item);
           const safeUrl = isSafeHttpUrl(rawLink) ? rawLink : "https://involve.asia/";
           const hasImage = isSafeImageOrHttpUrl(item.image_url);
           const sourceLabel = formatAffiliateSource(item.affiliate_source || "affiliate_network");
-          const ctaLabel = sourceLabel === "Shopee" ? "Lihat di Shopee" : `Buka Tautan (${sourceLabel.split(" ")[0]})`;
+          const ctaLabel = "Buka Tautan Mitra";
 
           const thumbHtml = hasImage
             ? `
@@ -1177,10 +1159,10 @@
                 <div class="flex items-start gap-3">
                   ${thumbHtml}
                   <div class="space-y-1 min-w-0 flex-1">
-                    <h2 class="text-base font-bold text-white leading-snug">
+                    <h2 class="text-base font-bold text-white leading-snug line-clamp-2">
                       ${escapeHtml(item.title)}
                     </h2>
-                    <p class="text-xs text-gray-300 leading-relaxed">
+                    <p class="text-xs text-gray-300 leading-relaxed line-clamp-3">
                       ${escapeHtml(item.highlights)}
                     </p>
                   </div>
@@ -1243,9 +1225,6 @@
       if (el) el.textContent = `${state.sessionClicks} klik`;
     }
 
-    // =========================================================
-    // 7. PENDAFTARAN MITRA & PANEL ADMIN
-    // =========================================================
     function renderAffiliateSignupLinks() {
       const box = document.getElementById("affiliateSignupLinksBox");
       if (!box) return;
@@ -1262,11 +1241,7 @@
             </a>
           `;
         }
-        return `
-          <span class="inline-flex items-center rounded-lg bg-gray-900 text-gray-500 border border-gray-800 text-[11px] px-2.5 py-1.5">
-            ${escapeHtml(item.label)} (Segera)
-          </span>
-        `;
+        return "";
       }).join("");
     }
 
@@ -1518,7 +1493,7 @@
           intent_tag: intentTag,
           price_label: priceLabel,
           commission_tier: commissionTier,
-          shopee_url: affiliateUrl,
+          affiliate_url: affiliateUrl,
           image_url: finalImageUrl,
           highlights
         };
@@ -1537,13 +1512,13 @@
                   intent_tag: intentTag,
                   price_label: priceLabel,
                   commission_tier: commissionTier,
-                  shopee_url: affiliateUrl,
+                  affiliate_url: affiliateUrl,
                   image_url: finalImageUrl || null,
                   highlights,
                   is_active: true
                 }
               ])
-              .select("id, partner_slug, title, affiliate_source, category, intent_tag, price_label, commission_tier, shopee_url, image_url, highlights")
+              .select("id, partner_slug, title, affiliate_source, category, intent_tag, price_label, commission_tier, affiliate_url, image_url, highlights")
               .single();
 
             if (!error && data) {
@@ -1632,7 +1607,7 @@
           item.intent_tag || "",
           item.price_label || "",
           item.commission_tier || "standard",
-          item.shopee_url || item.affiliate_url || "",
+          getItemLink(item),
           item.image_url || "",
           item.highlights || ""
         ]
